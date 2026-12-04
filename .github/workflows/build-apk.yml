@@ -63,7 +63,7 @@ jobs:
       - name: Add the riseapp:// return link (PayFast back to the app)
         run: python3 scripts/patch_android.py
 
-      - name: Prepare Health Connect (steps): minSdk 26 and the manifest entries
+      - name: Prepare Health Connect for steps (minSdk 26 and manifest entries)
         run: python3 scripts/patch_health.py
 
       - name: Sync Capacitor config and plugins
