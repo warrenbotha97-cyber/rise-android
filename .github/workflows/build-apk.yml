@@ -63,11 +63,14 @@ jobs:
       - name: Add the riseapp:// return link (PayFast back to the app)
         run: python3 scripts/patch_android.py
 
+      - name: Prepare Health Connect (steps): minSdk 26 and the manifest entries
+        run: python3 scripts/patch_health.py
+
       - name: Sync Capacitor config and plugins
         run: npx cap sync android
 
       - name: Show manifest permissions and queries (for the log)
-        run: grep -nE "uses-permission|queries|TTS_SERVICE" android/app/src/main/AndroidManifest.xml
+        run: grep -nE "uses-permission|queries|TTS_SERVICE|health|HEALTH" android/app/src/main/AndroidManifest.xml
 
       - name: Build debug APK
         working-directory: android
