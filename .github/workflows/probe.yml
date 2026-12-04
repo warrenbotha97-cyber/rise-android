@@ -1,0 +1,11 @@
+name: Probe plugin api
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: |
+          cd /tmp && npm pack capacitor-health-connect@0.7.0 >/dev/null && tar xzf capacitor-health-connect-0.7.0.tgz
+          cat package/dist/esm/definitions.d.ts | head -150
