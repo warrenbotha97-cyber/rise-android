@@ -1,0 +1,17 @@
+name: Probe npm packages
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Look up candidate Health Connect plugins
+        run: |
+          for p in "@capgo/capacitor-health" "capacitor-health-connect" "@devmaxime/capacitor-health-connect" "@devmaxime/capacitor-health-extended" "capacitor-health" "@flomentum/capacitor-health-connect" "@kiwi-health/capacitor-health-connect"; do
+            echo "=== $p"
+            npm view "$p" name version description peerDependencies --json 2>&1 | head -25
+            echo "versions:"; npm view "$p" versions --json 2>&1 | tr -d '\n ' | cut -c1-400; echo
+          done
