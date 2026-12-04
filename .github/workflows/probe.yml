@@ -8,4 +8,4 @@ jobs:
         with: {node-version: 20}
       - run: |
           cd /tmp && npm pack capacitor-health-connect@0.7.0 >/dev/null && tar xzf capacitor-health-connect-0.7.0.tgz
-          cat package/dist/esm/definitions.d.ts | head -150
+          sed -n "150,260p" package/dist/esm/definitions.d.ts | grep -v "^ *\(type\|time\|zoneOffset\)" | tail -60
