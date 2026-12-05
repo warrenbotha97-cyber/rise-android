@@ -70,7 +70,7 @@ jobs:
         run: npx cap sync android
 
       - name: Show manifest permissions and queries (for the log)
-        run: grep -nE "uses-permission|queries|TTS_SERVICE|health|HEALTH" android/app/src/main/AndroidManifest.xml
+        run: grep -nE "uses-permission|READ_STEPS|queries|TTS_SERVICE|health|HEALTH" android/app/src/main/AndroidManifest.xml
 
       - name: Build debug APK
         working-directory: android
