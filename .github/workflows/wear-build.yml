@@ -31,6 +31,8 @@ jobs:
   screenshots:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -57,3 +59,15 @@ jobs:
         with:
           name: rise-wear-screenshots
           path: wear-shots/
+      - name: Save screenshots to the wear-shots branch
+        if: always()
+        run: |
+          git config user.name "rise-ci"
+          git config user.email "ci@rise.invalid"
+          mkdir -p /tmp/shots && cp -r wear-shots/. /tmp/shots/ || true
+          git checkout --orphan wear-shots
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r /tmp/shots/. .
+          git add -A
+          git commit -m "Wear OS emulator screenshots from run ${{ github.run_id }}" || true
+          git push -f origin wear-shots
