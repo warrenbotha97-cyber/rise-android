@@ -80,7 +80,8 @@ private enum class Screen { Face, Detail, Done }
 
 @Composable
 private fun RiseWatchApp() {
-    val store = remember { Store(LocalContext.current) }
+    val ctx = LocalContext.current
+    val store = remember { Store(ctx) }
     var token by remember { mutableStateOf(store.token) }
     var data by remember { mutableStateOf<Data?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
