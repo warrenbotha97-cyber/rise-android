@@ -5,6 +5,9 @@ OUT=wear-shots
 mkdir -p "$OUT"
 APK=$(ls wearos-apk/*.apk | head -1)
 adb install -r "$APK"
+adb shell dumpsys battery unplug
+adb shell dumpsys battery set level 80
+sleep 3
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell am start -W -n app.rise.wear/.MainActivity
 for i in $(seq 1 40); do
