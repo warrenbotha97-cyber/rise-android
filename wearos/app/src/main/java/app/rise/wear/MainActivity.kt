@@ -98,7 +98,7 @@ private fun RiseWatchApp() {
                 val r = withContext(Dispatchers.IO) { Api.post("watchLinkStart", JSONObject()) }
                 val j = r.json
                 if (r.code == 200 && j != null) {
-                    store.code = j.optString("code"); store.secret = j.optString("device_secret"); code = store.code
+                    store.code = j.optString("code"); store.secret = j.optString("device_secret"); code = store.code; message = null
                 } else { message = "No connection"; delay(5000L); continue }
             }
             val r = withContext(Dispatchers.IO) {
