@@ -3,6 +3,9 @@ name: Build RISE APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'wearos/**'
+      - '.github/workflows/wear-build.yml'
   workflow_dispatch:
 
 permissions:
