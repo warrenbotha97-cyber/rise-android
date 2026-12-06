@@ -48,7 +48,7 @@ jobs:
           api-level: 33
           target: android-wear
           arch: x86_64
-          profile: wear_round
+          profile: wearos_small_round
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
           script: bash wearos/scripts/shots.sh
