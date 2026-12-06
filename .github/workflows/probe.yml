@@ -1,0 +1,15 @@
+name: probe
+on:
+  push:
+    branches: [probe]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call watch functions
+        run: |
+          B=https://petite-rise-daily-peak.base44.app
+          echo "--- start"; curl -s -m 30 -i -X POST $B/functions/watchLinkStart -H 'Content-Type: application/json' -d '{}' | head -30
+          echo; echo "--- poll bad"; curl -s -m 30 -i -X POST $B/functions/watchLinkPoll -H 'Content-Type: application/json' -d '{"code":"000000","device_secret":"xxxxxxxxxxxxxxxxxxxx"}' | head -20
+          echo; echo "--- today bad token"; curl -s -m 30 -i -X POST $B/functions/watchToday -H 'Content-Type: application/json' -d '{"token":"0000000000000000000000000000000000000000"}' | head -20
+          echo; echo "--- api path"; curl -s -m 30 -i -X POST $B/api/apps/6ac8d4505cffed82fe022d10/functions/watchLinkStart -H 'Content-Type: application/json' -d '{}' | head -20
