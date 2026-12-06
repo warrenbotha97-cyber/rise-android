@@ -5,8 +5,15 @@ OUT=wear-shots
 mkdir -p "$OUT"
 APK=$(ls wearos-apk/*.apk | head -1)
 adb install -r "$APK"
-adb shell am start -n app.rise.wear/.MainActivity
-sleep 8
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell am start -W -n app.rise.wear/.MainActivity
+for i in $(seq 1 40); do
+  if adb shell dumpsys window | grep -E "mCurrentFocus" | grep -q "app.rise.wear"; then break; fi
+  sleep 3
+done
+adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" > "$OUT/focus.txt"
+adb logcat -d -s AndroidRuntime:E ActivityManager:W > "$OUT/log.txt" 2>&1
+sleep 5
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 
