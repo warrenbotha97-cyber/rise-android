@@ -1,0 +1,23 @@
+name: probe
+on:
+  push:
+    branches: [probe2]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://petite-rise-daily-peak.base44.app/functions
+          H='Content-Type: application/json'
+          S=$(curl -s -X POST $B/watchLinkStart -H "$H" -d '{}'); echo "START $S"
+          CODE=$(echo "$S" | python3 -c 'import sys,json;print(json.load(sys.stdin)["code"])')
+          SEC=$(echo "$S" | python3 -c 'import sys,json;print(json.load(sys.stdin)["device_secret"])')
+          TOKEN=""
+          for i in $(seq 1 30); do
+            R=$(curl -s -X POST $B/watchLinkPoll -H "$H" -d "{\"code\":\"$CODE\",\"device_secret\":\"$SEC\"}"); echo "POLL $i $R"
+            if echo "$R" | grep -q '"linked"'; then TOKEN=$(echo "$R" | python3 -c 'import sys,json;print(json.load(sys.stdin)["token"])'); break; fi
+            sleep 5
+          done
+          echo "TODAY $(curl -s -X POST $B/watchToday -H "$H" -d "{\"token\":\"$TOKEN\",\"localDate\":\"2026-12-06\"}")"
+          echo "COMPLETE bad $(curl -s -X POST $B/watchComplete -H "$H" -d "{\"token\":\"$TOKEN\",\"missionId\":\"nope\"}")"
+          echo "REPOLL $(curl -s -X POST $B/watchLinkPoll -H "$H" -d "{\"code\":\"$CODE\",\"device_secret\":\"$SEC\"}")"
