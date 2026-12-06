@@ -140,12 +140,12 @@ private fun Stat(value: String, label: String, color: Color) {
 @Composable
 private fun DetailScreen(completed: Boolean, onDone: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 30.dp),
+        Modifier.fillMaxSize().padding(start = 34.dp, end = 34.dp, top = 14.dp, bottom = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
         Text("BODY · +$CHALLENGE_XP XP", color = Neon, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-        Text(CHALLENGE_TITLE, color = White, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
+        Text(CHALLENGE_TITLE, color = White, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 1)
         Spacer(Modifier.height(4.dp))
         Text(
             "Before noon.\nChest to the floor.\nNo half reps.",
@@ -156,7 +156,7 @@ private fun DetailScreen(completed: Boolean, onDone: () -> Unit) {
             Button(
                 onClick = onDone,
                 colors = ButtonDefaults.buttonColors(backgroundColor = Neon, contentColor = Black),
-                modifier = Modifier.fillMaxWidth().height(38.dp),
+                modifier = Modifier.fillMaxWidth(0.9f).height(34.dp),
             ) {
                 Text("MARK DONE", color = Black, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
             }
