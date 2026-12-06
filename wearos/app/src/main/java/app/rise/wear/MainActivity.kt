@@ -1,6 +1,10 @@
 package app.rise.wear
 
 import android.os.Bundle
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
@@ -48,9 +52,22 @@ private val White = Color(0xFFFFFFFF)
 private val Grey = Color(0xFF8C928A)
 private val PillFill = Color(0xFF0C1A08)
 
-// Sample challenge. Later this comes from the RISE servers.
-private const val CHALLENGE_TITLE = "10 push-ups"
-private const val CHALLENGE_XP = 15
+// What the watch shows, filled from the RISE servers.
+private class Data(
+    val title: String, val pillar: String, val description: String, val xp: Int,
+    val missionId: String, val completed: Boolean,
+    val streak: Int, val totalXp: Int, val name: String,
+)
+
+private fun parse(j: JSONObject): Data? {
+    val c = j.optJSONObject("challenge") ?: return null
+    return Data(
+        title = c.optString("title"), pillar = c.optString("pillar"),
+        description = c.optString("description"), xp = c.optInt("xp"),
+        missionId = c.optString("id"), completed = c.optBoolean("completed"),
+        streak = j.optInt("streak"), totalXp = j.optInt("xp"), name = j.optString("name"),
+    )
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,24 +80,106 @@ private enum class Screen { Face, Detail, Done }
 
 @Composable
 private fun RiseWatchApp() {
+    val store = remember { Store(LocalContext.current) }
+    var token by remember { mutableStateOf(store.token) }
+    var data by remember { mutableStateOf<Data?>(null) }
+    var message by remember { mutableStateOf<String?>(null) }
     var screen by remember { mutableStateOf(Screen.Face) }
-    var completed by remember { mutableStateOf(false) }
+    var tick by remember { mutableStateOf(0) }
+    var gained by remember { mutableStateOf(0) }
+
+    // Pairing: get a code, show it, wait until the person approves it on their phone.
+    var code by remember { mutableStateOf(store.code) }
+    LaunchedEffect(token, tick) {
+        if (token != null) return@LaunchedEffect
+        while (token == null) {
+            if (store.code == null || store.secret == null) {
+                val r = withContext(Dispatchers.IO) { Api.post("watchLinkStart", JSONObject()) }
+                val j = r.json
+                if (r.code == 200 && j != null) {
+                    store.code = j.optString("code"); store.secret = j.optString("device_secret"); code = store.code
+                } else { message = "No connection"; delay(5000L); continue }
+            }
+            val r = withContext(Dispatchers.IO) {
+                Api.post("watchLinkPoll", JSONObject().put("code", store.code).put("device_secret", store.secret))
+            }
+            when (r.json?.optString("status")) {
+                "linked" -> { store.token = r.json.optString("token"); store.code = null; store.secret = null; token = store.token; message = null }
+                "expired", "invalid", "already_linked" -> { store.code = null; store.secret = null; code = null }
+            }
+            delay(3000L)
+        }
+    }
+
+    // Signed in: send any waiting Mark done, then fetch today's challenge. Repeats every 15 minutes.
+    LaunchedEffect(token, tick) {
+        val t = token ?: return@LaunchedEffect
+        while (true) {
+            val pid = store.pendingId
+            if (pid != null) {
+                val r = withContext(Dispatchers.IO) {
+                    Api.post("watchComplete", JSONObject().put("token", t).put("missionId", pid).put("localDate", store.pendingDate ?: Api.today()))
+                }
+                if (r.code == 200 || r.code == 404) store.pendingId = null
+            }
+            val r = withContext(Dispatchers.IO) {
+                Api.post("watchToday", JSONObject().put("token", t).put("localDate", Api.today()))
+            }
+            val j = r.json
+            if (r.code == 401) { store.clearLink(); token = null; code = null; data = null; break }
+            if (r.code == 200 && j != null) {
+                store.cache = j.toString(); store.cacheDate = Api.today()
+                data = parse(j); message = if (j.optBoolean("needs_setup")) "Open RISE on your phone to pick your goals" else null
+            } else if (data == null && store.cacheDate == Api.today() && store.cache != null) {
+                data = parse(JSONObject(store.cache!!))
+            }
+            delay(15 * 60_000L)
+        }
+    }
 
     Box(Modifier.fillMaxSize().background(Black), contentAlignment = Alignment.Center) {
-        when (screen) {
-            Screen.Face -> FaceScreen(completed) { screen = Screen.Detail }
-            Screen.Detail -> DetailScreen(completed) {
-                completed = true
-                screen = Screen.Done
+        val d = data
+        when {
+            token == null -> PairScreen(code, message)
+            d == null -> Center(message ?: "Loading…")
+            else -> {
+                val pendingDone = store.pendingId == d.missionId
+                val isDone = d.completed || pendingDone
+                when (screen) {
+                    Screen.Face -> FaceScreen(d, isDone) { screen = Screen.Detail }
+                    Screen.Detail -> DetailScreen(d, isDone) {
+                        gained = d.xp
+                        store.pendingId = d.missionId; store.pendingDate = Api.today()
+                        screen = Screen.Done
+                        tick++
+                    }
+                    Screen.Done -> DoneScreen(gained) { screen = Screen.Face }
+                }
             }
-            Screen.Done -> DoneScreen { screen = Screen.Face }
         }
+    }
+}
+
+@Composable
+private fun Center(text: String) {
+    Text(text, color = Grey, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(32.dp))
+}
+
+@Composable
+private fun PairScreen(code: String?, message: String?) {
+    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Image(painterResource(R.drawable.rise_logo), "RISE", contentScale = ContentScale.Fit, modifier = Modifier.height(24.dp))
+        Spacer(Modifier.height(4.dp))
+        Text("LINK TO RISE", color = Neon, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+        Text(code?.let { it.take(3) + " " + it.drop(3) } ?: "······", color = White, fontSize = 34.sp, fontWeight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(4.dp))
+        Text(message ?: "On your phone open\npetite-rise-daily-peak\n.base44.app/watch-link", color = Grey, fontSize = 9.sp, textAlign = TextAlign.Center)
     }
 }
 
 // Digital RISE face (first version): time, activity numbers, and the challenge underneath.
 @Composable
-private fun FaceScreen(completed: Boolean, onChallengeTap: () -> Unit) {
+private fun FaceScreen(d: Data, completed: Boolean, onChallengeTap: () -> Unit) {
     // Redraws once a minute to save battery.
     val time by produceState(initialValue = nowText()) {
         while (true) {
@@ -102,9 +201,8 @@ private fun FaceScreen(completed: Boolean, onChallengeTap: () -> Unit) {
         Text(time, color = White, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(2.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Stat("3,420", "STEPS", White)
-            Stat("12", "STREAK", Neon)
-            Stat("240", "XP", White)
+            Stat("${d.streak}", "STREAK", Neon)
+            Stat("${d.totalXp}", "XP", White)
         }
         Spacer(Modifier.height(6.dp))
         val shape = RoundedCornerShape(50)
@@ -122,7 +220,7 @@ private fun FaceScreen(completed: Boolean, onChallengeTap: () -> Unit) {
             } else {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("TODAY'S CHALLENGE", color = Neon, fontSize = 8.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text(CHALLENGE_TITLE, color = White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text(d.title, color = White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
                 }
             }
         }
@@ -138,18 +236,18 @@ private fun Stat(value: String, label: String, color: Color) {
 }
 
 @Composable
-private fun DetailScreen(completed: Boolean, onDone: () -> Unit) {
+private fun DetailScreen(d: Data, completed: Boolean, onDone: () -> Unit) {
     Column(
         Modifier.fillMaxSize().padding(start = 34.dp, end = 34.dp, top = 14.dp, bottom = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text("BODY · +$CHALLENGE_XP XP", color = Neon, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-        Text(CHALLENGE_TITLE, color = White, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 1)
+        Text("${d.pillar.uppercase()} · +${d.xp} XP", color = Neon, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+        Text(d.title, color = White, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 2)
         Spacer(Modifier.height(4.dp))
         Text(
-            "Before noon.\nChest to the floor.\nNo half reps.",
-            color = Color(0xFFC9CEC4), fontSize = 12.sp, textAlign = TextAlign.Center,
+            d.description,
+            color = Color(0xFFC9CEC4), fontSize = 12.sp, textAlign = TextAlign.Center, maxLines = 4,
         )
         Spacer(Modifier.height(8.dp))
         if (!completed) {
@@ -165,7 +263,7 @@ private fun DetailScreen(completed: Boolean, onDone: () -> Unit) {
 }
 
 @Composable
-private fun DoneScreen(onFinished: () -> Unit) {
+private fun DoneScreen(xp: Int, onFinished: () -> Unit) {
     LaunchedEffect(Unit) {
         delay(1800L)
         onFinished()
@@ -173,7 +271,7 @@ private fun DoneScreen(onFinished: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Neon), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text("✓", color = Black, fontSize = 64.sp, fontWeight = FontWeight.ExtraBold)
-            Text("+$CHALLENGE_XP XP", color = Black, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+            Text("+$xp XP", color = Black, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
         }
     }
 }
