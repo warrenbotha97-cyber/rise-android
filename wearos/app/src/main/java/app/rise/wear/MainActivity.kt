@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +28,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -86,19 +89,24 @@ private fun FaceScreen(completed: Boolean, onChallengeTap: () -> Unit) {
         }
     }
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 22.dp),
+        Modifier.fillMaxSize().padding(start = 30.dp, end = 30.dp, top = 6.dp, bottom = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text("RISE", color = Neon, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 3.sp)
-        Text(time, color = White, fontSize = 44.sp, fontWeight = FontWeight.ExtraBold)
+        Image(
+            painter = painterResource(R.drawable.rise_logo),
+            contentDescription = "RISE",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.height(26.dp),
+        )
+        Text(time, color = White, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(2.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             Stat("3,420", "STEPS", White)
             Stat("12", "STREAK", Neon)
             Stat("240", "XP", White)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         val shape = RoundedCornerShape(50)
         Box(
             Modifier
@@ -132,7 +140,7 @@ private fun Stat(value: String, label: String, color: Color) {
 @Composable
 private fun DetailScreen(completed: Boolean, onDone: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 24.dp),
+        Modifier.fillMaxSize().padding(horizontal = 30.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
