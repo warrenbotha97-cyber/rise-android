@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Scene backgroundColor="#ff000000">
+
+    <PartImage x="180" y="36" width="90" height="74">
+      <Image resource="rise_logo" />
+    </PartImage>
+
+    <DigitalClock x="0" y="120" width="450" height="130">
+      <TimeText x="0" y="0" width="450" height="130" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="110" weight="BOLD" color="#ffffffff" />
+      </TimeText>
+    </DigitalClock>
+
+    <PartText x="0" y="250" width="450" height="40">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ff8c928a">
+          <Template>%d steps<Parameter expression="[STEP_COUNT]" /></Template>
+        </Font>
+      </Text>
+    </PartText>
+
+    <PartDraw x="105" y="300" width="240" height="68">
+      <RoundRectangle x="0" y="0" width="240" height="68" cornerRadiusX="34" cornerRadiusY="34">
+        <Fill color="#ff0c1a08" />
+        <Stroke color="#ff52f700" thickness="3" cap="ROUND" />
+      </RoundRectangle>
+    </PartDraw>
+    <PartText x="105" y="310" width="240" height="22">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#ff52f700">
+          <Template>TODAY'S CHALLENGE</Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText x="105" y="332" width="240" height="30">
+      <Text align="CENTER">
+        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ffffffff">
+          <Template>Open RISE</Template>
+        </Font>
+      </Text>
+    </PartText>
+
+  </Scene>
+</WatchFace>

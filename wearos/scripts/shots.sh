@@ -3,7 +3,8 @@
 set -x
 OUT=wear-shots
 mkdir -p "$OUT"
-APK=$(ls wearos-apk/*.apk | head -1)
+APK=$(find wearos-apk -path "*app/build*" -name "*.apk" | head -1)
+FACEAPK=$(find wearos-apk -path "*face/build*" -name "*.apk" | head -1)
 adb install -r "$APK"
 adb shell dumpsys battery unplug
 adb shell dumpsys battery set level 80
@@ -53,3 +54,16 @@ shot 3_done
 sleep 3
 shot 4_face_after
 adb shell wm size > "$OUT/size.txt"
+
+# ---- Watch face ----
+adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
+adb shell pm list packages | grep rise > "$OUT/packages.txt"
+adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
+for COMP in "app.rise.wear.face.digital/androidx.wear.watchface.runtime.WatchFaceRuntimeService" "app.rise.wear.face.digital/com.google.wear.watchface.format.WatchFaceRuntimeService"; do
+  adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --ecn component "$COMP" >> "$OUT/face_set.txt" 2>&1
+  sleep 4
+done
+adb shell input keyevent KEYCODE_HOME
+sleep 4
+shot 5_watchface
+adb logcat -d | grep -iE "watchface|runtime|rise" | tail -60 > "$OUT/face_log.txt"
