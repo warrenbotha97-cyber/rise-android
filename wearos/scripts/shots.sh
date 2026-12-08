@@ -59,16 +59,24 @@ adb shell wm size > "$OUT/size.txt"
 adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
 adb shell pm list packages | grep rise > "$OUT/packages.txt"
 adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
-adb shell dumpsys package app.rise.wear.face.digital > "$OUT/face_dump.txt" 2>&1
-adb shell pm query-services -a android.service.wallpaper.WallpaperService > "$OUT/wallpaper_services.txt" 2>&1
-adb shell pm query-services -a androidx.wear.watchface.WatchFaceService > "$OUT/wf_services.txt" 2>&1
-adb shell pm list packages -f | grep -iE "watchface|wff|runtime" > "$OUT/wf_packages.txt" 2>&1
-adb logcat -d | grep -iE "face.digital|WatchFaceRuntime|FavoriteOperation|watchface.*(install|valid)" | tail -80 > "$OUT/face_log.txt"
-for COMP in "app.rise.wear.face.digital/androidx.wear.watchface.runtime.WatchFaceRuntimeService" "com.google.wear.watchface.runtime/app.rise.wear.face.digital" "app.rise.wear.face.digital/.WatchFaceService"; do
-  echo "== $COMP" >> "$OUT/face_set.txt"
-  adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --ecn component "$COMP" >> "$OUT/face_set.txt" 2>&1
-  sleep 3
+DBG="com.google.android.wearable.app.DEBUG_SURFACE"
+for OP in list-watchfaces help get-watchface; do
+  echo "== op $OP" >> "$OUT/face_set.txt"
+  adb shell am broadcast -a $DBG --es operation $OP >> "$OUT/face_set.txt" 2>&1
 done
-adb shell input keyevent KEYCODE_HOME
-sleep 4
-shot 5_watchface
+n=0
+for COMP in \
+  "app.rise.wear.face.digital/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0" \
+  "app.rise.wear.face.digital/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1" \
+  "com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0" \
+  "com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1"; do
+  n=$((n+1))
+  echo "== $COMP" >> "$OUT/face_set.txt"
+  adb shell am broadcast -a $DBG --es operation set-watchface --ecn component "$COMP" >> "$OUT/face_set.txt" 2>&1
+  adb shell am broadcast -a $DBG --es operation set-watchface --es package app.rise.wear.face.digital --ecn component "$COMP" >> "$OUT/face_set.txt" 2>&1
+  sleep 3
+  adb shell input keyevent KEYCODE_HOME
+  sleep 3
+  shot 5_watchface_$n
+done
+adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
