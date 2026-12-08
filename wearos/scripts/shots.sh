@@ -68,7 +68,7 @@ shot 6_step00
 cat > /tmp/pick.py <<'PY'
 import re, subprocess, sys
 xml = open("wear-shots/u.xml", encoding="utf-8", errors="ignore").read()
-pri = [r"rise digital", r"\brise\b", r"add watch face", r"add new", r"^add$", r"\bset\b", r"select", r"\buse\b", r"apply"]
+pri = [r"rise digital", r"\brise\b", r"add watch face", r"add new", r"\bset\b", r"select", r"\buse\b", r"apply"]
 nodes = []
 for m in re.finditer(r'<node[^>]*?>', xml):
     n = m.group(0)
@@ -89,14 +89,14 @@ for pat in pri:
 print("NOMATCH")
 sys.exit(1)
 PY
-for i in $(seq 1 26); do
+for i in $(seq 1 30); do
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
   adb pull /sdcard/u.xml "$OUT/u.xml" >/dev/null 2>&1
   echo "--- step $i" >> "$OUT/pick_log.txt"
   if python3 /tmp/pick.py >> "$OUT/pick_log.txt" 2>&1; then
     :
   else
-    if [ $((i % 3)) -eq 0 ]; then adb shell input swipe 192 300 192 90 300; else adb shell input swipe 330 192 60 192 300; fi
+    if tail -3 "$OUT/pick_log.txt" | grep -q "'add'"; then adb shell input swipe 192 320 192 80 400; else adb shell input swipe 330 192 60 192 300; fi
   fi
   sleep 2
   shot "6_step$(printf %02d $i)"
