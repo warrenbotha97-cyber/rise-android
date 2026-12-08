@@ -81,13 +81,15 @@ for pat in pri:
     for label, (l, tp, r, bt) in nodes:
         if re.search(pat, label):
             x, y = (l + r) // 2, (tp + bt) // 2
+            if x > 330 or x < 50 or y > 340 or y < 30:
+                continue
             print("TAP", pat, label, x, y)
             subprocess.run(["adb", "shell", "input", "tap", str(x), str(y)])
             sys.exit(0)
 print("NOMATCH")
 sys.exit(1)
 PY
-for i in $(seq 1 16); do
+for i in $(seq 1 26); do
   adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
   adb pull /sdcard/u.xml "$OUT/u.xml" >/dev/null 2>&1
   echo "--- step $i" >> "$OUT/pick_log.txt"
