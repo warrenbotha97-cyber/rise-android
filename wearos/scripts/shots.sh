@@ -59,18 +59,44 @@ adb shell wm size > "$OUT/size.txt"
 adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
 adb shell pm list packages | grep rise > "$OUT/packages.txt"
 adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
-DBG="com.google.android.wearable.app.DEBUG_SURFACE"
-C1="app.rise.wear.face.digital/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0"
-for OP in add-watchface install-watchface add-favorite set-favorite favorite-watchface add-watch-face create-watchface register-watchface install; do
-  echo "== op $OP" >> "$OUT/face_set.txt"
-  adb shell am broadcast -a $DBG --es operation $OP --ecn component "$C1" >> "$OUT/face_set.txt" 2>&1
-done
-sleep 3
-echo "== set after add" >> "$OUT/face_set.txt"
-adb shell am broadcast -a $DBG --es operation set-watchface --ecn component "$C1" >> "$OUT/face_set.txt" 2>&1
-sleep 3
+# ---- Drive the on-screen watch face picker ----
 adb shell input keyevent KEYCODE_HOME
 sleep 3
-shot 5_watchface_after_add
-adb shell dumpsys activity service com.google.wear.services > "$OUT/wearservices_dump.txt" 2>&1
-adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation|DebugSurface" | tail -60 > "$OUT/face_log.txt"
+adb shell input swipe 192 192 192 192 2500
+sleep 3
+shot 6_step00
+cat > /tmp/pick.py <<'PY'
+import re, subprocess, sys
+xml = open("wear-shots/u.xml", encoding="utf-8", errors="ignore").read()
+pri = [r"rise digital", r"\brise\b", r"add watch face", r"add new", r"^add$", r"\bset\b", r"select", r"\buse\b", r"apply"]
+nodes = []
+for m in re.finditer(r'<node[^>]*?>', xml):
+    n = m.group(0)
+    t = re.search(r' text="([^"]*)"', n); d = re.search(r' content-desc="([^"]*)"', n)
+    b = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+    label = ((t.group(1) if t else "") + " " + (d.group(1) if d else "")).strip().lower()
+    if label and b: nodes.append((label, tuple(map(int, b.groups()))))
+print("LABELS:", [l for l, _ in nodes][:25])
+for pat in pri:
+    for label, (l, tp, r, bt) in nodes:
+        if re.search(pat, label):
+            x, y = (l + r) // 2, (tp + bt) // 2
+            print("TAP", pat, label, x, y)
+            subprocess.run(["adb", "shell", "input", "tap", str(x), str(y)])
+            sys.exit(0)
+print("NOMATCH")
+sys.exit(1)
+PY
+for i in $(seq 1 16); do
+  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+  adb pull /sdcard/u.xml "$OUT/u.xml" >/dev/null 2>&1
+  echo "--- step $i" >> "$OUT/pick_log.txt"
+  if python3 /tmp/pick.py >> "$OUT/pick_log.txt" 2>&1; then
+    :
+  else
+    if [ $((i % 3)) -eq 0 ]; then adb shell input swipe 192 300 192 90 300; else adb shell input swipe 330 192 60 192 300; fi
+  fi
+  sleep 2
+  shot "6_step$(printf %02d $i)"
+done
+adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
