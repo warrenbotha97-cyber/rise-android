@@ -60,23 +60,17 @@ adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
 adb shell pm list packages | grep rise > "$OUT/packages.txt"
 adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
 DBG="com.google.android.wearable.app.DEBUG_SURFACE"
-for OP in list-watchfaces help get-watchface; do
+C1="app.rise.wear.face.digital/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0"
+for OP in add-watchface install-watchface add-favorite set-favorite favorite-watchface add-watch-face create-watchface register-watchface install; do
   echo "== op $OP" >> "$OUT/face_set.txt"
-  adb shell am broadcast -a $DBG --es operation $OP >> "$OUT/face_set.txt" 2>&1
+  adb shell am broadcast -a $DBG --es operation $OP --ecn component "$C1" >> "$OUT/face_set.txt" 2>&1
 done
-n=0
-for COMP in \
-  "app.rise.wear.face.digital/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0" \
-  "app.rise.wear.face.digital/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1" \
-  "com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0" \
-  "com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1"; do
-  n=$((n+1))
-  echo "== $COMP" >> "$OUT/face_set.txt"
-  adb shell am broadcast -a $DBG --es operation set-watchface --ecn component "$COMP" >> "$OUT/face_set.txt" 2>&1
-  adb shell am broadcast -a $DBG --es operation set-watchface --es package app.rise.wear.face.digital --ecn component "$COMP" >> "$OUT/face_set.txt" 2>&1
-  sleep 3
-  adb shell input keyevent KEYCODE_HOME
-  sleep 3
-  shot 5_watchface_$n
-done
-adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
+sleep 3
+echo "== set after add" >> "$OUT/face_set.txt"
+adb shell am broadcast -a $DBG --es operation set-watchface --ecn component "$C1" >> "$OUT/face_set.txt" 2>&1
+sleep 3
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+shot 5_watchface_after_add
+adb shell dumpsys activity service com.google.wear.services > "$OUT/wearservices_dump.txt" 2>&1
+adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation|DebugSurface" | tail -60 > "$OUT/face_log.txt"
