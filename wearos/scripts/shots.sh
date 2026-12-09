@@ -59,6 +59,19 @@ adb shell wm size > "$OUT/size.txt"
 adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
 adb shell pm list packages | grep rise > "$OUT/packages.txt"
 adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
+# ---- Seed what the app would have saved, so the complication has a challenge to show ----
+adb shell am force-stop app.rise.wear
+TODAY=$(adb shell date +%F | tr -d '\r')
+cat > /tmp/prefs.xml <<XML
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+<string name="token">0123456789abcdef0123456789abcdef0123456789abcdef</string>
+<string name="cacheDate">$TODAY</string>
+<string name="cache">{&quot;challenge&quot;:{&quot;id&quot;:&quot;m1&quot;,&quot;title&quot;:&quot;10 push-ups&quot;,&quot;pillar&quot;:&quot;Body&quot;,&quot;description&quot;:&quot;x&quot;,&quot;xp&quot;:15,&quot;completed&quot;:false},&quot;streak&quot;:12,&quot;xp&quot;:240}</string>
+</map>
+XML
+adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
+adb shell "run-as app.rise.wear sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed.txt" 2>&1
 # ---- Drive the on-screen watch face picker ----
 adb shell input keyevent KEYCODE_HOME
 sleep 3
@@ -100,5 +113,6 @@ for i in $(seq 1 30); do
   fi
   sleep 2
   shot "6_step$(printf %02d $i)"
+  if [ "$(grep -c 'TAP rise digital' "$OUT/pick_log.txt")" -ge 2 ]; then sleep 4; shot 7_face_with_challenge; break; fi
 done
 adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"

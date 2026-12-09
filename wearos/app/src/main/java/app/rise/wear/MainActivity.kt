@@ -129,7 +129,7 @@ private fun RiseWatchApp() {
             val j = r.json
             if (r.code == 401) { store.clearLink(); token = null; code = null; data = null; break }
             if (r.code == 200 && j != null) {
-                store.cache = j.toString(); store.cacheDate = Api.today()
+                store.cache = j.toString(); store.cacheDate = Api.today(); ChallengeComplicationService.refresh(ctx)
                 data = parse(j); message = if (j.optBoolean("needs_setup")) "Open RISE on your phone to pick your goals" else null
             } else if (data == null && store.cacheDate == Api.today() && store.cache != null) {
                 data = parse(JSONObject(store.cache!!))
@@ -150,7 +150,7 @@ private fun RiseWatchApp() {
                     Screen.Face -> FaceScreen(d, isDone) { screen = Screen.Detail }
                     Screen.Detail -> DetailScreen(d, isDone) {
                         gained = d.xp
-                        store.pendingId = d.missionId; store.pendingDate = Api.today()
+                        store.pendingId = d.missionId; store.pendingDate = Api.today(); ChallengeComplicationService.refresh(ctx)
                         screen = Screen.Done
                         tick++
                     }

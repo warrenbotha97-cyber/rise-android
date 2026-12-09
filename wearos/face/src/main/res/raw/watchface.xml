@@ -21,26 +21,32 @@
       </Text>
     </PartText>
 
-    <PartDraw x="105" y="300" width="240" height="68">
-      <RoundRectangle x="0" y="0" width="240" height="68" cornerRadiusX="34" cornerRadiusY="34">
-        <Fill color="#ff0c1a08" />
-        <Stroke color="#ff52f700" thickness="3" cap="ROUND" />
-      </RoundRectangle>
-    </PartDraw>
-    <PartText x="105" y="310" width="240" height="22">
-      <Text align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#ff52f700">
-          <Template>TODAY'S CHALLENGE</Template>
-        </Font>
-      </Text>
-    </PartText>
-    <PartText x="105" y="332" width="240" height="30">
-      <Text align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ffffffff">
-          <Template>Open RISE</Template>
-        </Font>
-      </Text>
-    </PartText>
+    <ComplicationSlot slotId="0" name="Challenge" displayName="Challenge" x="105" y="300" width="240" height="68" supportedTypes="LONG_TEXT SHORT_TEXT">
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="LONG_TEXT" primaryProviderPackage="app.rise.wear" primaryProviderType="LONG_TEXT" />
+      <BoundingBox x="0" y="0" width="240" height="68" />
+      <Complication type="LONG_TEXT">
+        <PartDraw x="0" y="0" width="240" height="68">
+          <RoundRectangle x="0" y="0" width="240" height="68" cornerRadiusX="34" cornerRadiusY="34">
+            <Fill color="#ff0c1a08" />
+            <Stroke color="#ff52f700" thickness="3" cap="ROUND" />
+          </RoundRectangle>
+        </PartDraw>
+        <PartText x="0" y="10" width="240" height="22">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="#ff52f700">
+              <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartText x="12" y="32" width="216" height="30">
+          <Text align="CENTER" ellipsis="TRUE">
+            <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ffffffff">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
 
   </Scene>
 </WatchFace>
