@@ -26,7 +26,7 @@
       <AnalogClock x="0" y="0" width="450" height="450">
         <HourHand resource="hand_hour" x="218" y="133" width="14" height="106" pivotX="0.5" pivotY="0.8679" />
         <MinuteHand resource="hand_minute" x="220" y="77" width="10" height="164" pivotX="0.5" pivotY="0.9024" />
-        <SecondHand resource="hand_second" x="222.5" y="57" width="5" height="208" pivotX="0.5" pivotY="0.8077" />
+        <SecondHand resource="hand_second" x="222" y="57" width="6" height="208" pivotX="0.5" pivotY="0.8077" />
       </AnalogClock>
     </Group>
 
