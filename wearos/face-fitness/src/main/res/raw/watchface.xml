@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <Scene backgroundColor="#ff000000">
+
+    <!-- Dim (always-on) mode: only the logo, large, centred and very low brightness. -->
+    <PartImage x="125" y="113" width="200" height="164" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="60" />
+      <Image resource="rise_logo" />
+    </PartImage>
+
+    <Group x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+
+      <!-- Rings: tracks, with the outer ring showing real steps progress -->
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Ellipse x="23" y="23" width="404" height="404"><Stroke color="#ff10290a" thickness="11" /></Ellipse>
+        <Ellipse x="39" y="39" width="372" height="372"><Stroke color="#ff2a2d2a" thickness="11" /></Ellipse>
+        <Ellipse x="56" y="56" width="338" height="338"><Stroke color="#ff10290a" thickness="11" /></Ellipse>
+      </PartDraw>
+      <PartDraw x="0" y="0" width="450" height="450">
+        <Arc centerX="225" centerY="225" width="404" height="404" startAngle="0" endAngle="0" direction="CLOCKWISE">
+          <Transform target="endAngle" value="[STEP_PERCENT] * 3.6" />
+          <Stroke color="#ff52f700" thickness="11" cap="ROUND" />
+        </Arc>
+      </PartDraw>
+
+      <PartImage x="202" y="62" width="46" height="38">
+        <Image resource="rise_logo" />
+      </PartImage>
+
+      <DigitalClock x="0" y="108" width="450" height="84">
+        <TimeText x="0" y="0" width="450" height="84" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+          <Font family="SYNC_TO_DEVICE" size="76" weight="BOLD" color="#ffffffff" />
+        </TimeText>
+      </DigitalClock>
+
+      <PartText x="91" y="206" width="100" height="32">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ff52f700"><Template>%d<Parameter expression="[STEP_COUNT]" /></Template></Font></Text>
+      </PartText>
+      <PartText x="91" y="236" width="100" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" color="#ff8c928a"><Template>STEPS</Template></Font></Text>
+      </PartText>
+      <PartText x="175" y="206" width="100" height="32">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ffffffff"><Template>%d<Parameter expression="[HEART_RATE]" /></Template></Font></Text>
+      </PartText>
+      <PartText x="175" y="236" width="100" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" color="#ff8c928a"><Template>BPM</Template></Font></Text>
+      </PartText>
+      <PartText x="259" y="206" width="100" height="32">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#ffffffff"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template></Font></Text>
+      </PartText>
+      <PartText x="259" y="236" width="100" height="18">
+        <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="11" weight="NORMAL" color="#ff8c928a"><Template>BATTERY</Template></Font></Text>
+      </PartText>
+    </Group>
+
+    <ComplicationSlot slotId="0" name="Challenge" displayName="Challenge" x="121" y="268" width="208" height="62" supportedTypes="LONG_TEXT SHORT_TEXT">
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="LONG_TEXT" primaryProvider="app.rise.wear/app.rise.wear.ChallengeComplicationService" primaryProviderType="LONG_TEXT" />
+      <BoundingBox x="0" y="0" width="208" height="62" />
+      <Complication type="LONG_TEXT">
+        <Group x="0" y="0" width="208" height="62">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartDraw x="0" y="0" width="208" height="62">
+            <RoundRectangle x="0" y="0" width="208" height="62" cornerRadiusX="31" cornerRadiusY="31">
+              <Fill color="#ff0c1a08" />
+              <Stroke color="#ff52f700" thickness="3" cap="ROUND" />
+            </RoundRectangle>
+          </PartDraw>
+          <PartText x="0" y="8" width="208" height="18">
+            <Text align="CENTER" ellipsis="TRUE">
+              <Font family="SYNC_TO_DEVICE" size="12" weight="BOLD" color="#ff52f700">
+                <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+              </Font>
+            </Text>
+          </PartText>
+          <PartText x="10" y="28" width="188" height="30">
+            <Text align="CENTER" ellipsis="TRUE">
+              <Font family="SYNC_TO_DEVICE" size="22" weight="BOLD" color="#ffffffff">
+                <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Group>
+      </Complication>
+    </ComplicationSlot>
+
+  </Scene>
+</WatchFace>

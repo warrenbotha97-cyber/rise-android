@@ -59,6 +59,9 @@ adb shell wm size > "$OUT/size.txt"
 adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
 CLASSICAPK=$(find wearos-apk -path "*face-classic/build*" -name "*.apk" | head -1)
 adb install -r "$CLASSICAPK" > "$OUT/classic_install.txt" 2>&1
+FITAPK=$(find wearos-apk -path "*face-fitness/build*" -name "*.apk" | head -1)
+adb install -r "$FITAPK" > "$OUT/fitness_install.txt" 2>&1
+adb shell pm grant app.rise.wear.face.fitness android.permission.BODY_SENSORS > "$OUT/fitness_grant.txt" 2>&1
 adb shell pm list packages | grep rise > "$OUT/packages.txt"
 adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
 # ---- Seed what the app would have saved, so the complication has a challenge to show ----
@@ -130,4 +133,5 @@ pick_face() {  # $1 = face name (lowercase), $2 = file prefix
 }
 pick_face "rise digital" 7_digital
 pick_face "rise classic" 8_classic
+pick_face "rise fitness" 9_fitness
 adb logcat -d | grep -iE "face.digital|face.classic|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
