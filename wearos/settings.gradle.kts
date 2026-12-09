@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "rise-wear"
-include(":app", ":face")
+include(":app", ":face", ":face-classic")

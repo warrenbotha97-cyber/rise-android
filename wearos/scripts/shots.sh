@@ -57,6 +57,8 @@ adb shell wm size > "$OUT/size.txt"
 
 # ---- Watch face ----
 adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
+CLASSICAPK=$(find wearos-apk -path "*face-classic/build*" -name "*.apk" | head -1)
+adb install -r "$CLASSICAPK" > "$OUT/classic_install.txt" 2>&1
 adb shell pm list packages | grep rise > "$OUT/packages.txt"
 adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
 # ---- Seed what the app would have saved, so the complication has a challenge to show ----
@@ -73,18 +75,11 @@ XML
 adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
 adb shell "run-as app.rise.wear sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed.txt" 2>&1
 # ---- Drive the on-screen watch face picker ----
-adb shell input keyevent KEYCODE_BACK
-sleep 2
-adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME > "$OUT/home_start.txt" 2>&1
-sleep 4
-shot 6_before_press
-adb shell input swipe 192 192 192 192 2500
-sleep 3
-shot 6_step00
 cat > /tmp/pick.py <<'PY'
 import re, subprocess, sys
+want = sys.argv[1]
 xml = open("wear-shots/u.xml", encoding="utf-8", errors="ignore").read()
-pri = [r"rise digital", r"\brise\b", r"add watch face", r"add new", r"\bset\b", r"select", r"\buse\b", r"apply"]
+pri = [want, r"add watch face", r"add new"]
 nodes = []
 for m in re.finditer(r'<node[^>]*?>', xml):
     n = m.group(0)
@@ -105,17 +100,34 @@ for pat in pri:
 print("NOMATCH")
 sys.exit(1)
 PY
-for i in $(seq 1 30); do
-  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
-  adb pull /sdcard/u.xml "$OUT/u.xml" >/dev/null 2>&1
-  echo "--- step $i" >> "$OUT/pick_log.txt"
-  if python3 /tmp/pick.py >> "$OUT/pick_log.txt" 2>&1; then
-    :
-  else
-    if tail -3 "$OUT/pick_log.txt" | grep -q "'add'"; then adb shell input swipe 192 320 192 80 400; else adb shell input swipe 330 192 60 192 300; fi
-  fi
+
+pick_face() {  # $1 = face name (lowercase), $2 = file prefix
+  LOG="$OUT/pick_$2.txt"; : > "$LOG"
+  adb shell input keyevent KEYCODE_BACK
   sleep 2
-  shot "6_step$(printf %02d $i)"
-  if [ "$(grep -c 'TAP rise digital' "$OUT/pick_log.txt")" -ge 2 ]; then sleep 4; shot 7_face_with_challenge; adb shell input keyevent KEYCODE_SLEEP; sleep 6; shot 8_dim_try1; adb shell input keyevent KEYCODE_WAKEUP; sleep 3; shot 9_woke; break; fi
-done
-adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
+  adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME > /dev/null 2>&1
+  sleep 4
+  adb shell input swipe 192 192 192 192 2500
+  sleep 3
+  for i in $(seq 1 30); do
+    adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+    adb pull /sdcard/u.xml "$OUT/u.xml" >/dev/null 2>&1
+    echo "--- step $i" >> "$LOG"
+    if python3 /tmp/pick.py "$1" >> "$LOG" 2>&1; then
+      :
+    else
+      if tail -3 "$LOG" | grep -q "'add'"; then adb shell input swipe 192 320 192 80 400; else adb shell input swipe 330 192 60 192 300; fi
+    fi
+    sleep 2
+    if [ "$(grep -c "TAP $1" "$LOG")" -ge 2 ]; then
+      sleep 4; shot "$2_awake"
+      adb shell input keyevent KEYCODE_SLEEP; sleep 6; shot "$2_dim"
+      adb shell input keyevent KEYCODE_WAKEUP; sleep 3
+      return 0
+    fi
+  done
+  shot "$2_notfound"
+}
+pick_face "rise digital" 7_digital
+pick_face "rise classic" 8_classic
+adb logcat -d | grep -iE "face.digital|face.classic|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"

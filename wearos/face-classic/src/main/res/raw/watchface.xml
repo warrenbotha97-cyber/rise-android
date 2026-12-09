@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG" />
+  <Scene backgroundColor="#ff000000">
+
+    <!-- Hour and minute markers -->
+    <PartImage x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Image resource="ticks" />
+    </PartImage>
+
+    <!-- Interactive: small logo above the centre -->
+    <PartImage x="177" y="82" width="96" height="79">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Image resource="rise_logo" />
+    </PartImage>
+
+    <!-- Dim (always-on) mode: only the logo, large, centred and very low brightness. -->
+    <PartImage x="125" y="113" width="200" height="164" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="60" />
+      <Image resource="rise_logo" />
+    </PartImage>
+
+    <Group x="0" y="0" width="450" height="450">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hand_hour" x="218" y="133" width="14" height="106" pivotX="0.5" pivotY="0.8679" />
+        <MinuteHand resource="hand_minute" x="220" y="77" width="10" height="164" pivotX="0.5" pivotY="0.9024" />
+        <SecondHand resource="hand_second" x="222.5" y="57" width="5" height="208" pivotX="0.5" pivotY="0.8077" />
+      </AnalogClock>
+    </Group>
+
+    <PartDraw x="215" y="215" width="20" height="20">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Ellipse x="0" y="0" width="20" height="20">
+        <Fill color="#ff52f700" />
+      </Ellipse>
+    </PartDraw>
+
+    <ComplicationSlot slotId="0" name="Challenge" displayName="Challenge" x="129" y="290" width="192" height="53" supportedTypes="LONG_TEXT SHORT_TEXT">
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="LONG_TEXT" primaryProvider="app.rise.wear/app.rise.wear.ChallengeComplicationService" primaryProviderType="LONG_TEXT" />
+      <BoundingBox x="0" y="0" width="192" height="53" />
+      <Complication type="LONG_TEXT">
+        <Group x="0" y="0" width="192" height="53">
+          <Variant mode="AMBIENT" target="alpha" value="0" />
+          <PartDraw x="0" y="0" width="192" height="53">
+            <RoundRectangle x="0" y="0" width="192" height="53" cornerRadiusX="26" cornerRadiusY="26">
+              <Fill color="#ff0c1a08" />
+              <Stroke color="#ff52f700" thickness="3" cap="ROUND" />
+            </RoundRectangle>
+          </PartDraw>
+          <PartText x="0" y="6" width="192" height="18">
+            <Text align="CENTER" ellipsis="TRUE">
+              <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="#ff52f700">
+                <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+              </Font>
+            </Text>
+          </PartText>
+          <PartText x="10" y="24" width="172" height="26">
+            <Text align="CENTER" ellipsis="TRUE">
+              <Font family="SYNC_TO_DEVICE" size="19" weight="BOLD" color="#ffffffff">
+                <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Group>
+      </Complication>
+    </ComplicationSlot>
+
+  </Scene>
+</WatchFace>
