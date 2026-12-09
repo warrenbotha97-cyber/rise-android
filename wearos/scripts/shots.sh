@@ -73,12 +73,10 @@ XML
 adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
 adb shell "run-as app.rise.wear sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed.txt" 2>&1
 # ---- Drive the on-screen watch face picker ----
-adb shell input keyevent KEYCODE_HOME
-sleep 3
-adb shell input keyevent KEYCODE_HOME
-sleep 3
-adb shell input keyevent KEYCODE_HOME
-sleep 3
+adb shell input keyevent KEYCODE_BACK
+sleep 2
+adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME > "$OUT/home_start.txt" 2>&1
+sleep 4
 shot 6_before_press
 adb shell input swipe 192 192 192 192 2500
 sleep 3
