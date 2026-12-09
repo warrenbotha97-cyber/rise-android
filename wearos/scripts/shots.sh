@@ -75,6 +75,11 @@ adb shell "run-as app.rise.wear sh -c 'mkdir -p shared_prefs && cp /data/local/t
 # ---- Drive the on-screen watch face picker ----
 adb shell input keyevent KEYCODE_HOME
 sleep 3
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+shot 6_before_press
 adb shell input swipe 192 192 192 192 2500
 sleep 3
 shot 6_step00
