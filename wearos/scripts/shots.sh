@@ -116,6 +116,6 @@ for i in $(seq 1 30); do
   fi
   sleep 2
   shot "6_step$(printf %02d $i)"
-  if [ "$(grep -c 'TAP rise digital' "$OUT/pick_log.txt")" -ge 2 ]; then sleep 4; shot 7_face_with_challenge; break; fi
+  if [ "$(grep -c 'TAP rise digital' "$OUT/pick_log.txt")" -ge 2 ]; then sleep 4; shot 7_face_with_challenge; adb shell input keyevent KEYCODE_SLEEP; sleep 6; shot 8_dim_try1; adb shell input keyevent KEYCODE_WAKEUP; sleep 3; shot 9_woke; break; fi
 done
 adb logcat -d | grep -iE "face.digital|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"

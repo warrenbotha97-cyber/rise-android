@@ -4,16 +4,25 @@
   <Scene backgroundColor="#ff000000">
 
     <PartImage x="180" y="36" width="90" height="74">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <Image resource="rise_logo" />
+    </PartImage>
+
+    <!-- Dim (always-on) mode: only the logo, large, centred and very low brightness. -->
+    <PartImage x="125" y="113" width="200" height="164" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="60" />
       <Image resource="rise_logo" />
     </PartImage>
 
     <DigitalClock x="0" y="120" width="450" height="130">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
       <TimeText x="0" y="0" width="450" height="130" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
         <Font family="SYNC_TO_DEVICE" size="110" weight="BOLD" color="#ffffffff" />
       </TimeText>
     </DigitalClock>
 
     <PartText x="0" y="250" width="450" height="40">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
       <Text align="CENTER">
         <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#ff8c928a">
           <Template>%d steps<Parameter expression="[STEP_COUNT]" /></Template>
@@ -25,6 +34,8 @@
       <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="LONG_TEXT" primaryProvider="app.rise.wear/app.rise.wear.ChallengeComplicationService" primaryProviderType="LONG_TEXT" />
       <BoundingBox x="0" y="0" width="240" height="68" />
       <Complication type="LONG_TEXT">
+        <Group x="0" y="0" width="240" height="68">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
         <PartDraw x="0" y="0" width="240" height="68">
           <RoundRectangle x="0" y="0" width="240" height="68" cornerRadiusX="34" cornerRadiusY="34">
             <Fill color="#ff0c1a08" />
@@ -45,6 +56,7 @@
             </Font>
           </Text>
         </PartText>
+        </Group>
       </Complication>
     </ComplicationSlot>
 
