@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dim_title">Dim brightness</string>
+    <string name="dim_low">Low</string>
+    <string name="dim_medium">Medium</string>
+    <string name="dim_high">High</string>
+</resources>

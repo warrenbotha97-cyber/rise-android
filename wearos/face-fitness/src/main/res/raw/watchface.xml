@@ -1,13 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450">
   <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+  <UserConfigurations>
+    <ListConfiguration id="dim" displayName="dim_title" defaultValue="1">
+      <ListOption id="0" displayName="dim_low" />
+      <ListOption id="1" displayName="dim_medium" />
+      <ListOption id="2" displayName="dim_high" />
+    </ListConfiguration>
+  </UserConfigurations>
   <Scene backgroundColor="#ff000000">
 
     <!-- Dim (always-on) mode: only the logo, large, centred and very low brightness. -->
-    <PartImage x="125" y="113" width="200" height="164" alpha="0">
-      <Variant mode="AMBIENT" target="alpha" value="60" />
-      <Image resource="rise_logo" />
-    </PartImage>
+    <ListConfiguration id="dim">
+        <ListOption id="0">
+          <PartImage x="125" y="113" width="200" height="164" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="30" />
+            <Image resource="rise_logo" />
+          </PartImage>
+        </ListOption>
+        <ListOption id="1">
+          <PartImage x="125" y="113" width="200" height="164" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="60" />
+            <Image resource="rise_logo" />
+          </PartImage>
+        </ListOption>
+        <ListOption id="2">
+          <PartImage x="125" y="113" width="200" height="164" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="110" />
+            <Image resource="rise_logo" />
+          </PartImage>
+        </ListOption>
+      </ListConfiguration>
 
     <Group x="0" y="0" width="450" height="450">
       <Variant mode="AMBIENT" target="alpha" value="0" />

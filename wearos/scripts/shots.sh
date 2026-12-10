@@ -135,3 +135,12 @@ pick_face "rise digital" 7_digital
 pick_face "rise classic" 8_classic
 pick_face "rise fitness" 9_fitness
 adb logcat -d | grep -iE "face.digital|face.classic|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
+# ---- Alerts: fire each nudge once from the saved challenge and record what was posted ----
+adb root > "$OUT/alerts_root.txt" 2>&1; sleep 3
+adb shell pm grant app.rise.wear android.permission.POST_NOTIFICATIONS >> "$OUT/alerts_root.txt" 2>&1
+for n in 1 2 3; do
+  adb shell am broadcast -n app.rise.wear/.AlertReceiver --ei slot $n --ez test true >> "$OUT/alerts_root.txt" 2>&1
+  sleep 4
+done
+adb shell dumpsys notification --noredact | grep -E "pkg=app.rise.wear|android.title|android.text|vibrat|channel=|importance" | head -60 > "$OUT/alerts_dump.txt"
+adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot "10_alerts"
