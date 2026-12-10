@@ -124,7 +124,7 @@ pick_face() {  # $1 = face name (lowercase), $2 = file prefix
     sleep 2
     if [ "$(grep -c "TAP $1" "$LOG")" -ge 2 ]; then
       sleep 4; shot "$2_awake"
-      adb shell input keyevent KEYCODE_SLEEP; sleep 6; shot "$2_dim"; sleep 8; shot "$2_dim_b"
+      adb shell input keyevent KEYCODE_SLEEP; sleep 6; shot "$2_dim"; sleep 4; shot "$2_dim_b"; sleep 4; shot "$2_dim_c"; sleep 4; shot "$2_dim_d"
       adb shell input keyevent KEYCODE_WAKEUP; sleep 3
       return 0
     fi
