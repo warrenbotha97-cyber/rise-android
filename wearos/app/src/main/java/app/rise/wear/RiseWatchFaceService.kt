@@ -28,8 +28,12 @@ import androidx.wear.watchface.complications.ComplicationSlotBounds
 import androidx.wear.watchface.complications.DefaultComplicationDataSourcePolicy
 import androidx.wear.watchface.complications.SystemDataSources
 import androidx.wear.watchface.complications.data.ComplicationType
-import androidx.wear.watchface.complications.rendering.CanvasComplicationDrawable
-import androidx.wear.watchface.complications.rendering.ComplicationDrawable
+import androidx.wear.watchface.complications.data.ComplicationData
+import androidx.wear.watchface.complications.data.EmptyComplicationData
+import androidx.wear.watchface.complications.data.LongTextComplicationData
+import androidx.wear.watchface.complications.data.ShortTextComplicationData
+import androidx.wear.watchface.CanvasComplication
+import java.time.Instant
 import androidx.wear.watchface.style.CurrentUserStyleRepository
 import androidx.wear.watchface.style.UserStyleSchema
 import androidx.wear.watchface.style.UserStyleSetting
@@ -69,8 +73,8 @@ class RiseWatchFaceService : WatchFaceService() {
 
     override fun createComplicationSlotsManager(currentUserStyleRepository: CurrentUserStyleRepository): ComplicationSlotsManager {
         val factory = object : androidx.wear.watchface.CanvasComplicationFactory {
-            override fun create(watchState: WatchState, listener: androidx.wear.watchface.CanvasComplication.InvalidateCallback) =
-                CanvasComplicationDrawable(ComplicationDrawable.getDrawable(this@RiseWatchFaceService, R.drawable.complication_pill)!!, watchState, listener)
+            override fun create(watchState: WatchState, listener: androidx.wear.watchface.CanvasComplication.InvalidateCallback): androidx.wear.watchface.CanvasComplication =
+                PillComplication(this@RiseWatchFaceService, listener)
         }
         val slot = ComplicationSlot.createRoundRectComplicationSlotBuilder(
             id = 100,
@@ -212,5 +216,51 @@ private class RiseRenderer(
 
     override fun renderHighlightLayer(canvas: Canvas, bounds: Rect, zonedDateTime: ZonedDateTime, sharedAssets: SharedAssets) {
         canvas.drawColor(renderParameters.highlightLayer!!.backgroundTint)
+    }
+}
+
+
+// The challenge pill: neon outline, small "TODAY'S CHALLENGE" title, challenge text in white.
+private class PillComplication(
+    private val ctx: Context, private val invalidate: CanvasComplication.InvalidateCallback,
+) : CanvasComplication {
+    private var data: ComplicationData = EmptyComplicationData()
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    override fun render(canvas: Canvas, bounds: Rect, zonedDateTime: ZonedDateTime, renderParameters: RenderParameters, slotId: Int) {
+        if (renderParameters.drawMode == DrawMode.AMBIENT) return
+        var title = ""; var text = ""
+        val now = Instant.now()
+        when (val d = data) {
+            is LongTextComplicationData -> { text = d.text.getTextAt(ctx.resources, now).toString(); title = d.title?.getTextAt(ctx.resources, now)?.toString() ?: "" }
+            is ShortTextComplicationData -> text = d.text.getTextAt(ctx.resources, now).toString()
+            else -> return
+        }
+        val h = bounds.height().toFloat()
+        val r = RectF(bounds)
+        r.inset(2f, 2f)
+        p.style = Paint.Style.FILL; p.color = 0xFF0C1A08.toInt(); canvas.drawRoundRect(r, h / 2, h / 2, p)
+        p.style = Paint.Style.STROKE; p.strokeWidth = h * 0.045f; p.color = NEON; canvas.drawRoundRect(r, h / 2, h / 2, p)
+        p.style = Paint.Style.FILL; p.textAlign = Paint.Align.CENTER
+        if (title.isNotEmpty()) {
+            p.color = NEON; p.typeface = Typeface.DEFAULT_BOLD; p.textSize = h * 0.17f
+            canvas.drawText(title, bounds.exactCenterX(), bounds.top + h * 0.33f, p)
+        }
+        p.color = Color.WHITE; p.typeface = Typeface.DEFAULT_BOLD; p.textSize = h * 0.30f
+        val maxW = bounds.width() * 0.82f
+        while (p.measureText(text) > maxW && p.textSize > h * 0.14f) p.textSize -= 1f
+        canvas.drawText(text, bounds.exactCenterX(), bounds.top + h * (if (title.isNotEmpty()) 0.72f else 0.62f), p)
+    }
+
+    override fun drawHighlight(canvas: Canvas, bounds: Rect, boundsType: Int, zonedDateTime: ZonedDateTime, color: Int) {
+        p.style = Paint.Style.STROKE; p.strokeWidth = 4f; p.color = color
+        canvas.drawRoundRect(RectF(bounds), bounds.height() / 2f, bounds.height() / 2f, p)
+    }
+
+    override fun getData(): ComplicationData = data
+
+    override fun loadData(complicationData: ComplicationData, loadDrawablesAsynchronous: Boolean) {
+        data = complicationData
+        invalidate.onInvalidate()
     }
 }
