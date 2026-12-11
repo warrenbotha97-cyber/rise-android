@@ -6,7 +6,7 @@ import androidx.health.services.client.HealthServices
 import androidx.health.services.client.PassiveListenerService
 import androidx.health.services.client.data.DataPointContainer
 import androidx.health.services.client.data.DataType
-import androidx.health.services.client.PassiveListenerConfig
+import androidx.health.services.client.data.PassiveListenerConfig
 
 // Today's step total from the watch's own sensors, saved quietly for the faces to read.
 // Android pushes updates in the background, so RISE never polls (good for battery).

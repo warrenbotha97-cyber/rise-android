@@ -67,7 +67,7 @@ class RiseWatchFaceService : WatchFaceService() {
 
     override fun createUserStyleSchema() = UserStyleSchema(listOf(styleSetting, dimSetting))
 
-    override fun createComplicationSlotsManager(currentUserStyleRepository: CurrentUserStyleRepository, watchState: WatchState): ComplicationSlotsManager {
+    override fun createComplicationSlotsManager(currentUserStyleRepository: CurrentUserStyleRepository): ComplicationSlotsManager {
         val factory = object : androidx.wear.watchface.CanvasComplicationFactory {
             override fun create(watchState: WatchState, listener: androidx.wear.watchface.CanvasComplication.InvalidateCallback) =
                 CanvasComplicationDrawable(ComplicationDrawable.getDrawable(this@RiseWatchFaceService, R.drawable.complication_pill)!!, watchState, listener)
