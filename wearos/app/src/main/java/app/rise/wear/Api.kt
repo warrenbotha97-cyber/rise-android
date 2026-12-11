@@ -44,8 +44,5 @@ class Store(ctx: Context) {
     var cacheDate: String? get() = p.getString("cacheDate", null); set(v) = p.edit().putString("cacheDate", v).apply()
     var pendingId: String? get() = p.getString("pendingId", null); set(v) = p.edit().putString("pendingId", v).apply()
     var pendingDate: String? get() = p.getString("pendingDate", null); set(v) = p.edit().putString("pendingDate", v).apply()
-    var steps: Int get() = p.getInt("steps", 0); set(v) = p.edit().putInt("steps", v).apply()
-    var stepsDate: String? get() = p.getString("stepsDate", null); set(v) = p.edit().putString("stepsDate", v).apply()
-    var forceStyle: String? get() = p.getString("forceStyle", null); set(v) = p.edit().putString("forceStyle", v).apply()
     fun clearLink() = p.edit().clear().apply()
 }

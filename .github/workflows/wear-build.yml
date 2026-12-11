@@ -24,19 +24,25 @@ jobs:
           gradle-version: 8.9
       - name: Build debug APK
         working-directory: wearos
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+        run: gradle :app:assembleDebug :face:assembleDebug :face-classic:assembleDebug :face-fitness:assembleDebug --no-daemon --stacktrace
       - name: Publish watch APK to the watch-latest release (not the phone's "latest")
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp wearos/app/build/outputs/apk/debug/app-debug.apk RISE-Watch.apk
           gh release view watch-latest >/dev/null 2>&1 || gh release create watch-latest --latest=false --title "RISE Watch (Wear OS)" --notes "Wear OS watch app with the RISE watch faces. Install on a watch with adb. The phone app is a separate download."
-          gh release upload watch-latest RISE-Watch.apk --clobber
+          cp wearos/face/build/outputs/apk/debug/*.apk RISE-Face-Digital.apk
+          cp wearos/face-classic/build/outputs/apk/debug/*.apk RISE-Face-Classic.apk
+          cp wearos/face-fitness/build/outputs/apk/debug/*.apk RISE-Face-Fitness.apk
+          gh release upload watch-latest RISE-Watch.apk RISE-Face-Digital.apk RISE-Face-Classic.apk RISE-Face-Fitness.apk --clobber
       - uses: actions/upload-artifact@v4
         with:
           name: rise-wear-debug-apk
           path: |
             wearos/app/build/outputs/apk/debug/*.apk
+            wearos/face/build/outputs/apk/debug/*.apk
+            wearos/face-classic/build/outputs/apk/debug/*.apk
+            wearos/face-fitness/build/outputs/apk/debug/*.apk
 
   screenshots:
     needs: build

@@ -76,11 +76,7 @@ class MainActivity : ComponentActivity() {
         if (android.os.Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
         ) need.add(android.Manifest.permission.POST_NOTIFICATIONS)
-        if (android.os.Build.VERSION.SDK_INT >= 29 &&
-            checkSelfPermission(android.Manifest.permission.ACTIVITY_RECOGNITION) != android.content.pm.PackageManager.PERMISSION_GRANTED
-        ) need.add(android.Manifest.permission.ACTIVITY_RECOGNITION)
         if (need.isNotEmpty()) requestPermissions(need.toTypedArray(), 1)
-        Steps.register(applicationContext)
         Alerts.schedule(applicationContext)
         setContent { RiseWatchApp() }
     }

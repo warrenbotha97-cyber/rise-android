@@ -35,10 +35,4 @@ dependencies {
     implementation("androidx.wear.compose:compose-foundation:1.4.0")
     implementation("androidx.activity:activity-compose:1.9.2")
     implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
-    implementation("androidx.wear.watchface:watchface:1.2.1")
-    implementation("androidx.wear.watchface:watchface-style:1.2.1")
-    implementation("androidx.wear.watchface:watchface-complications-rendering:1.2.1")
-    implementation("androidx.health:health-services-client:1.0.0")
-    implementation("androidx.concurrent:concurrent-futures-ktx:1.2.0")
-    implementation("com.google.guava:guava:33.2.1-android")
 }
