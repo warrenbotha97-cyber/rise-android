@@ -54,7 +54,7 @@
     </PartText>
 
     <ComplicationSlot slotId="0" name="Challenge" displayName="Challenge" x="105" y="300" width="240" height="68" supportedTypes="LONG_TEXT SHORT_TEXT">
-      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="LONG_TEXT" primaryProvider="app.rise.wear/app.rise.wear.ChallengeComplicationService" primaryProviderType="LONG_TEXT" />
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="LONG_TEXT" primaryProvider="com.rise.dailypeak/app.rise.wear.ChallengeComplicationService" primaryProviderType="LONG_TEXT" />
       <BoundingBox x="0" y="0" width="240" height="68" />
       <Complication type="LONG_TEXT">
         <Group x="0" y="0" width="240" height="68">

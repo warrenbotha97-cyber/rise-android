@@ -8,7 +8,7 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "app.rise.wear"
+        applicationId = "com.rise.dailypeak"
         minSdk = 26
         targetSdk = 34
         versionCode = 5

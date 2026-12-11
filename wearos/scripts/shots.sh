@@ -10,9 +10,9 @@ adb shell dumpsys battery unplug
 adb shell dumpsys battery set level 80
 sleep 3
 adb shell input keyevent KEYCODE_WAKEUP
-adb shell am start -W -n app.rise.wear/.MainActivity
+adb shell am start -W -n com.rise.dailypeak/app.rise.wear.MainActivity
 for i in $(seq 1 40); do
-  if adb shell dumpsys window | grep -E "mCurrentFocus" | grep -q "app.rise.wear"; then break; fi
+  if adb shell dumpsys window | grep -E "mCurrentFocus" | grep -q "com.rise.dailypeak"; then break; fi
   sleep 3
 done
 adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" > "$OUT/focus.txt"
@@ -65,7 +65,7 @@ adb shell pm grant app.rise.wear.face.fitness android.permission.BODY_SENSORS > 
 adb shell pm list packages | grep rise > "$OUT/packages.txt"
 adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
 # ---- Seed what the app would have saved, so the complication has a challenge to show ----
-adb shell am force-stop app.rise.wear
+adb shell am force-stop com.rise.dailypeak
 TODAY=$(adb shell date +%F | tr -d '\r')
 cat > /tmp/prefs.xml <<XML
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
@@ -76,7 +76,7 @@ cat > /tmp/prefs.xml <<XML
 </map>
 XML
 adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
-adb shell "run-as app.rise.wear sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed.txt" 2>&1
+adb shell "run-as com.rise.dailypeak sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed.txt" 2>&1
 # ---- Drive the on-screen watch face picker ----
 cat > /tmp/pick.py <<'PY'
 import re, subprocess, sys
@@ -137,19 +137,19 @@ pick_face "rise fitness" 9_fitness
 adb logcat -d | grep -iE "face.digital|face.classic|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
 # ---- Alerts: fire each nudge once from the saved challenge and record what was posted ----
 adb root > "$OUT/alerts_root.txt" 2>&1; sleep 3
-adb shell pm grant app.rise.wear android.permission.POST_NOTIFICATIONS >> "$OUT/alerts_root.txt" 2>&1
+adb shell pm grant com.rise.dailypeak android.permission.POST_NOTIFICATIONS >> "$OUT/alerts_root.txt" 2>&1
 for n in 1 2 3; do
-  adb shell am broadcast -n app.rise.wear/.AlertReceiver --ei slot $n --ez test true >> "$OUT/alerts_root.txt" 2>&1
+  adb shell am broadcast -n com.rise.dailypeak/app.rise.wear.AlertReceiver --ei slot $n --ez test true >> "$OUT/alerts_root.txt" 2>&1
   sleep 4
 done
-adb shell dumpsys notification --noredact | grep -E "pkg=app.rise.wear|android.title|android.text|vibrat|channel=|importance" | head -60 > "$OUT/alerts_dump.txt"
+adb shell dumpsys notification --noredact | grep -E "pkg=com.rise.dailypeak|android.title|android.text|vibrat|channel=|importance" | head -60 > "$OUT/alerts_dump.txt"
 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot "10_alerts"
 # ---- Flash: start the flash screen directly and capture the neon pulse, then the message ----
 adb shell input keyevent KEYCODE_WAKEUP; sleep 2
-adb shell am start -n app.rise.wear/.FlashActivity --es head "Time to rise." --es body "Today: 10 push-ups. Nobody is coming." --ela pattern 0,1500 > "$OUT/flash_start.txt" 2>&1
+adb shell am start -n com.rise.dailypeak/app.rise.wear.FlashActivity --es head "Time to rise." --es body "Today: 10 push-ups. Nobody is coming." --ela pattern 0,1500 > "$OUT/flash_start.txt" 2>&1
 sleep 0.5; shot "11_flash_on"; sleep 3; shot "11_flash_msg"
 # ---- Daily sync slot: must run without posting a new alert ----
 adb shell cmd notification cancel_all > /dev/null 2>&1
-adb shell am broadcast -n app.rise.wear/.AlertReceiver --ei slot 4 --ez test true > "$OUT/sync_test.txt" 2>&1; sleep 4
-adb shell dumpsys notification --noredact | grep -c "pkg=app.rise.wear.*id=[1-4] " >> "$OUT/sync_test.txt"
-adb shell dumpsys alarm | grep -A3 "app.rise.wear" | head -30 > "$OUT/alarms.txt"
+adb shell am broadcast -n com.rise.dailypeak/app.rise.wear.AlertReceiver --ei slot 4 --ez test true > "$OUT/sync_test.txt" 2>&1; sleep 4
+adb shell dumpsys notification --noredact | grep -c "pkg=com.rise.dailypeak.*id=[1-4] " >> "$OUT/sync_test.txt"
+adb shell dumpsys alarm | grep -A3 "com.rise.dailypeak" | head -30 > "$OUT/alarms.txt"
