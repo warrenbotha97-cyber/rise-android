@@ -22,15 +22,12 @@ jobs:
           gradle-version: 8.9
       - name: Build debug APK
         working-directory: wearos
-        run: gradle :app:assembleDebug :face:assembleDebug :face-classic:assembleDebug :face-fitness:assembleDebug --no-daemon --stacktrace
+        run: gradle :app:assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: rise-wear-debug-apk
           path: |
             wearos/app/build/outputs/apk/debug/*.apk
-            wearos/face/build/outputs/apk/debug/*.apk
-            wearos/face-classic/build/outputs/apk/debug/*.apk
-            wearos/face-fitness/build/outputs/apk/debug/*.apk
 
   screenshots:
     needs: build

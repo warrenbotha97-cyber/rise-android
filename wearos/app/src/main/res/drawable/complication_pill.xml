@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="androidx.wear.watchface.complications.rendering.ComplicationDrawable">
+    <active
+        app:backgroundColor="#ff0c1a08"
+        app:textColor="#ffffffff"
+        app:titleColor="#ff52f700"
+        app:borderColor="#ff52f700"
+        app:borderStyle="solid"
+        app:borderWidth="3dp"
+        app:borderRadius="100dp"
+        app:textSize="15sp"
+        app:titleSize="11sp" />
+    <ambient
+        app:backgroundColor="#00000000"
+        app:textColor="#00000000"
+        app:titleColor="#00000000"
+        app:borderColor="#00000000"
+        app:borderStyle="none" />
+</drawable>

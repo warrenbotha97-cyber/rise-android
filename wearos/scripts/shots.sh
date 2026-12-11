@@ -55,28 +55,27 @@ sleep 3
 shot 4_face_after
 adb shell wm size > "$OUT/size.txt"
 
-# ---- Watch face ----
-adb install -r "$FACEAPK" > "$OUT/face_install.txt" 2>&1
-CLASSICAPK=$(find wearos-apk -path "*face-classic/build*" -name "*.apk" | head -1)
-adb install -r "$CLASSICAPK" > "$OUT/classic_install.txt" 2>&1
-FITAPK=$(find wearos-apk -path "*face-fitness/build*" -name "*.apk" | head -1)
-adb install -r "$FITAPK" > "$OUT/fitness_install.txt" 2>&1
-adb shell pm grant app.rise.wear.face.fitness android.permission.BODY_SENSORS > "$OUT/fitness_grant.txt" 2>&1
-adb shell pm list packages | grep rise > "$OUT/packages.txt"
-adb shell cmd package resolve-activity --brief app.rise.wear.face.digital > "$OUT/face_resolve.txt" 2>&1
+# ---- Watch face is inside the app (one APK) ----
+adb shell pm grant app.rise.wear android.permission.ACTIVITY_RECOGNITION > "$OUT/grant_ar.txt" 2>&1
 # ---- Seed what the app would have saved, so the complication has a challenge to show ----
-adb shell am force-stop app.rise.wear
 TODAY=$(adb shell date +%F | tr -d '\r')
-cat > /tmp/prefs.xml <<XML
+seed_prefs() {  # $1 = style to force (digital, classic, fitness)
+  adb shell am force-stop app.rise.wear
+  cat > /tmp/prefs.xml <<XML
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
 <string name="token">0123456789abcdef0123456789abcdef0123456789abcdef</string>
 <string name="cacheDate">$TODAY</string>
-<string name="cache">{&quot;challenge&quot;:{&quot;id&quot;:&quot;m1&quot;,&quot;title&quot;:&quot;10 push-ups&quot;,&quot;pillar&quot;:&quot;Body&quot;,&quot;description&quot;:&quot;x&quot;,&quot;xp&quot;:15,&quot;completed&quot;:false},&quot;streak&quot;:12,&quot;xp&quot;:240}</string>
+<string name="forceStyle">$1</string>
+<int name="steps" value="4200" />
+<string name="stepsDate">$TODAY</string>
+<string name="cache">{&quot;challenge&quot;:{&quot;id&quot;:&quot;m1&quot;,&quot;title&quot;:&quot;10 push-ups&quot;,&quot;pillar&quot;:&quot;Body&quot;,&quot;description&quot;:&quot;x&quot;,&quot;xp&quot;:15,&quot;completed&quot;:false},&quot;streak&quot;:12,&quot;xp&quot;:240,&quot;done_count&quot;:2,&quot;total_count&quot;:5}</string>
 </map>
 XML
-adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
-adb shell "run-as app.rise.wear sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed.txt" 2>&1
+  adb push /tmp/prefs.xml /data/local/tmp/prefs.xml > /dev/null
+  adb shell "run-as app.rise.wear sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed_$1.txt" 2>&1
+}
+seed_prefs digital
 # ---- Drive the on-screen watch face picker ----
 cat > /tmp/pick.py <<'PY'
 import re, subprocess, sys
@@ -131,10 +130,10 @@ pick_face() {  # $1 = face name (lowercase), $2 = file prefix
   done
   shot "$2_notfound"
 }
-pick_face "rise digital" 7_digital
-pick_face "rise classic" 8_classic
-pick_face "rise fitness" 9_fitness
-adb logcat -d | grep -iE "face.digital|face.classic|DeclarativeWatchFace|FavoriteOperation" | tail -60 > "$OUT/face_log.txt"
+pick_face "rise" 7_digital
+seed_prefs classic; pick_face "rise" 8_classic
+seed_prefs fitness; pick_face "rise" 9_fitness
+adb logcat -d | grep -iE "RiseWatchFace|RiseRenderer|AndroidRuntime|FATAL" | tail -60 > "$OUT/face_log.txt"
 # ---- Alerts: fire each nudge once from the saved challenge and record what was posted ----
 adb root > "$OUT/alerts_root.txt" 2>&1; sleep 3
 adb shell pm grant app.rise.wear android.permission.POST_NOTIFICATIONS >> "$OUT/alerts_root.txt" 2>&1
