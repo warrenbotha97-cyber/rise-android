@@ -130,9 +130,19 @@ pick_face() {  # $1 = face name (lowercase), $2 = file prefix
   done
   shot "$2_notfound"
 }
-pick_face "rise" 7_digital
-seed_prefs classic; pick_face "rise" 8_classic
-seed_prefs fitness; pick_face "rise" 9_fitness
+adb shell pm query-services -a android.service.wallpaper.WallpaperService > "$OUT/diag_services.txt" 2>&1
+adb shell dumpsys package app.rise.wear | grep -iE "RiseWatchFace|Service|permission" | head -40 > "$OUT/diag_pkg.txt" 2>&1
+setface() {  # $1 = style, $2 = file prefix
+  seed_prefs $1
+  adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --ecn component app.rise.wear/app.rise.wear.RiseWatchFaceService > "$OUT/set_$2.txt" 2>&1
+  sleep 3; adb shell input keyevent KEYCODE_WAKEUP; adb shell am start -a android.intent.action.MAIN -c android.intent.category.HOME > /dev/null 2>&1
+  sleep 6; shot "$2_awake"
+  adb shell input keyevent KEYCODE_SLEEP; sleep 6; shot "$2_dim"; sleep 4; shot "$2_dim_b"
+  adb shell input keyevent KEYCODE_WAKEUP; sleep 3
+}
+setface digital 7_digital
+setface classic 8_classic
+setface fitness 9_fitness
 adb logcat -d | grep -iE "RiseWatchFace|RiseRenderer|AndroidRuntime|FATAL" | tail -60 > "$OUT/face_log.txt"
 # ---- Alerts: fire each nudge once from the saved challenge and record what was posted ----
 adb root > "$OUT/alerts_root.txt" 2>&1; sleep 3
