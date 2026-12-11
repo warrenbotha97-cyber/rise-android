@@ -3,7 +3,7 @@
 set -x
 OUT=wear-shots
 mkdir -p "$OUT"
-APK=$(find wearos-apk -path "*app/build*" -name "*.apk" | head -1)
+APK=$(find wearos-apk -name "*.apk" | head -1)
 FACEAPK=$(find wearos-apk -path "*face/build*" -name "*.apk" | head -1)
 adb install -r "$APK"
 adb shell dumpsys battery unplug
