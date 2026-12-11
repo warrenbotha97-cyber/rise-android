@@ -22,11 +22,12 @@ class StepsService : PassiveListenerService() {
 object Steps {
     // Safe to call whenever the app opens. Needs the Activity recognition permission.
     fun register(ctx: Context) {
+        if (android.os.Build.VERSION.SDK_INT < 30) return
         try {
             val cfg = PassiveListenerConfig.builder().setDataTypes(setOf(DataType.STEPS_DAILY)).build()
             HealthServices.getClient(ctx).passiveMonitoringClient
                 .setPassiveListenerServiceAsync(StepsService::class.java, cfg)
-        } catch (_: Exception) {}
+        } catch (_: Throwable) {}
     }
 
     fun today(ctx: Context): Int {
