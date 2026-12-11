@@ -23,6 +23,7 @@ object Alerts {
         MORNING(1, 8, 0, "rise_morning", longArrayOf(0, 450)),
         MIDDAY(2, 13, 0, "rise_midday", longArrayOf(0, 160, 130, 160)),
         EVENING(3, 19, 30, "rise_evening", longArrayOf(0, 120, 100, 220, 100, 380)),
+        SYNC(4, 0, 5, "", longArrayOf()), // quiet daily sync after midnight: new challenge, no alert
     }
     private const val QUIET = "rise_quiet"
     private const val EXTRA = "slot"
@@ -31,6 +32,7 @@ object Alerts {
         if (Build.VERSION.SDK_INT < 26) return
         val nm = ctx.getSystemService(NotificationManager::class.java)
         for (s in Slot.values()) {
+            if (s == Slot.SYNC) continue
             val c = NotificationChannel(s.channel, "RISE " + s.name.lowercase(), NotificationManager.IMPORTANCE_HIGH)
             c.enableVibration(true); c.vibrationPattern = s.pattern
             nm.createNotificationChannel(c)
@@ -65,22 +67,32 @@ object Alerts {
         return h >= 22 || h < 7
     }
 
+    // Sends a Mark done that was queued while offline.
+    private fun flushPending(store: Store, token: String) {
+        val pid = store.pendingId ?: return
+        val r = Api.post("watchComplete", JSONObject().put("token", token).put("missionId", pid).put("localDate", store.pendingDate ?: Api.today()))
+        if (r.code == 200 || r.code == 404) store.pendingId = null
+    }
+
     // Runs off the main thread (called from the receiver).
     fun fire(ctx: Context, code: Int, test: Boolean = false) {
         val slot = Slot.values().firstOrNull { it.code == code } ?: return
         val store = Store(ctx)
         val token = store.token ?: return
         // test = used by the automatic emulator check: use the saved challenge, skip the network
+        if (!test) flushPending(store, token)
         val r = if (test) Api.Result(-1, null) else Api.post("watchToday", JSONObject().put("token", token).put("localDate", Api.today()))
         if (r.code == 401) { store.clearLink(); return }
         val j = if (r.code == 200) r.json else if (store.cacheDate == Api.today()) store.cache?.let { JSONObject(it) } else null
         j ?: return
         if (r.code == 200) { store.cache = j.toString(); store.cacheDate = Api.today(); ChallengeComplicationService.refresh(ctx) }
+        if (slot == Slot.SYNC) return
         val ch = j.optJSONObject("challenge") ?: return
         if (ch.optBoolean("completed")) return
         val title = ch.optString("title")
         val streak = j.optInt("streak")
         val (head, body) = when (slot) {
+            Slot.SYNC -> return
             Slot.MORNING -> "Time to rise." to "Today: $title.\nNobody is coming."
             Slot.MIDDAY -> "Still waiting." to "$title. 2 minutes.\nDo it now."
             Slot.EVENING -> {

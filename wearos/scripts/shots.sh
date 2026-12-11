@@ -148,3 +148,8 @@ adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot "10
 adb shell input keyevent KEYCODE_WAKEUP; sleep 2
 adb shell am start -n app.rise.wear/.FlashActivity --es head "Time to rise." --es body "Today: 10 push-ups. Nobody is coming." --ela pattern 0,1500 > "$OUT/flash_start.txt" 2>&1
 sleep 0.5; shot "11_flash_on"; sleep 3; shot "11_flash_msg"
+# ---- Daily sync slot: must run without posting a new alert ----
+adb shell cmd notification cancel_all > /dev/null 2>&1
+adb shell am broadcast -n app.rise.wear/.AlertReceiver --ei slot 4 --ez test true > "$OUT/sync_test.txt" 2>&1; sleep 4
+adb shell dumpsys notification --noredact | grep -c "pkg=app.rise.wear.*id=[1-4] " >> "$OUT/sync_test.txt"
+adb shell dumpsys alarm | grep -A3 "app.rise.wear" | head -30 > "$OUT/alarms.txt"
