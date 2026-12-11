@@ -92,11 +92,25 @@ object Alerts {
             ctx, 10 + slot.code, Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
+        // Flash: wake the screen, then pulse neon in time with the buzzes (full-screen alert)
+        val flash = PendingIntent.getActivity(
+            ctx, 20 + slot.code,
+            Intent(ctx, FlashActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                .putExtra("head", head).putExtra("body", body).putExtra("pattern", slot.pattern),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        @Suppress("DEPRECATION")
+        try {
+            val pm = ctx.getSystemService(android.os.PowerManager::class.java)
+            pm.newWakeLock(android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK or android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP, "rise:flash")
+                .acquire(6000)
+        } catch (_: Exception) {}
         val quiet = quietNow()
         val b = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(ctx, if (quiet) QUIET else slot.channel)
         else Notification.Builder(ctx)
         b.setSmallIcon(R.drawable.ic_notify).setContentTitle(head).setContentText(body)
             .setStyle(Notification.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true)
+            .setFullScreenIntent(flash, true).setCategory(Notification.CATEGORY_ALARM)
         if (Build.VERSION.SDK_INT < 26 && !quiet) b.setVibrate(slot.pattern)
         ctx.getSystemService(NotificationManager::class.java).notify(slot.code, b.build())
     }

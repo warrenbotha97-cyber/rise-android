@@ -144,3 +144,7 @@ for n in 1 2 3; do
 done
 adb shell dumpsys notification --noredact | grep -E "pkg=app.rise.wear|android.title|android.text|vibrat|channel=|importance" | head -60 > "$OUT/alerts_dump.txt"
 adb shell cmd statusbar expand-notifications > /dev/null 2>&1; sleep 3; shot "10_alerts"
+# ---- Flash: start the flash screen directly and capture the neon pulse, then the message ----
+adb shell input keyevent KEYCODE_WAKEUP; sleep 2
+adb shell am start -n app.rise.wear/.FlashActivity --es head "Time to rise." --es body "Today: 10 push-ups. Nobody is coming." --ela pattern 0,1500 > "$OUT/flash_start.txt" 2>&1
+sleep 0.5; shot "11_flash_on"; sleep 3; shot "11_flash_msg"
