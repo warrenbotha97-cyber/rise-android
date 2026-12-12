@@ -20,6 +20,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -77,8 +81,25 @@ class MainActivity : ComponentActivity() {
             checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
         ) need.add(android.Manifest.permission.POST_NOTIFICATIONS)
         if (need.isNotEmpty()) requestPermissions(need.toTypedArray(), 1)
+        askFullScreenOnce()
         Alerts.schedule(applicationContext)
         setContent { RiseWatchApp() }
+    }
+
+    // Android 14+ lets people switch the full-screen flash off. Ask once; if they say no,
+    // reminders still arrive as a normal notification with vibration.
+    private fun askFullScreenOnce() {
+        if (android.os.Build.VERSION.SDK_INT < 34) return
+        val nm = getSystemService(android.app.NotificationManager::class.java)
+        val prefs = getSharedPreferences("rise_prefs", MODE_PRIVATE)
+        if (nm.canUseFullScreenIntent() || prefs.getBoolean("asked_fsi", false)) return
+        prefs.edit().putBoolean("asked_fsi", true).apply()
+        try {
+            startActivity(
+                android.content.Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
+                    .setData(android.net.Uri.parse("package:$packageName"))
+            )
+        } catch (_: Exception) { }
     }
 }
 
@@ -94,6 +115,7 @@ private fun RiseWatchApp() {
     var screen by remember { mutableStateOf(Screen.Face) }
     var tick by remember { mutableStateOf(0) }
     var gained by remember { mutableStateOf(0) }
+    BackHandler(enabled = screen == Screen.Detail) { screen = Screen.Face }
 
     // Pairing: get a code, show it, wait until the person approves it on their phone.
     var code by remember { mutableStateOf(store.code) }
@@ -174,13 +196,11 @@ private fun Center(text: String) {
 
 @Composable
 private fun PairScreen(code: String?, message: String?) {
-    Column(Modifier.fillMaxSize().padding(horizontal = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Image(painterResource(R.drawable.rise_logo), "RISE", contentScale = ContentScale.Fit, modifier = Modifier.height(24.dp))
-        Spacer(Modifier.height(4.dp))
-        Text("LINK TO RISE", color = Neon, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Text("LINK TO RISE", color = Neon, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
         Text(code?.let { it.take(3) + " " + it.drop(3) } ?: "······", color = White, fontSize = 34.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(4.dp))
-        Text(message ?: "On your phone open\npetite-rise-daily-peak\n.base44.app/watch-link", color = Grey, fontSize = 9.sp, textAlign = TextAlign.Center)
+        Text(message ?: "On your phone open\npetite-rise-daily-peak\n.base44.app/watch-link", color = Grey, fontSize = 12.sp, textAlign = TextAlign.Center)
     }
 }
 
@@ -203,12 +223,12 @@ private fun FaceScreen(d: Data, completed: Boolean, onChallengeTap: () -> Unit) 
             painter = painterResource(R.drawable.rise_logo),
             contentDescription = "RISE",
             contentScale = ContentScale.Fit,
-            modifier = Modifier.height(26.dp),
+            modifier = Modifier.height(20.dp),
         )
-        Text(time, color = White, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold)
+        Text(time, color = White, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.height(2.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-            Stat("${d.streak}", "STREAK", Neon)
+            Stat("${d.streak}", "streak", Neon)
             Stat("${d.totalXp}", "XP", White)
         }
         Spacer(Modifier.height(6.dp))
@@ -219,16 +239,14 @@ private fun FaceScreen(d: Data, completed: Boolean, onChallengeTap: () -> Unit) 
                 .clickable(onClick = onChallengeTap)
                 .background(if (completed) Neon else PillFill, shape)
                 .border(BorderStroke(1.5.dp, Neon), shape)
+                .heightIn(min = 48.dp)
                 .padding(vertical = 8.dp, horizontal = 12.dp),
             contentAlignment = Alignment.Center,
         ) {
             if (completed) {
                 Text("Done today", color = Black, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
             } else {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("TODAY'S CHALLENGE", color = Neon, fontSize = 8.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                    Text(d.title, color = White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                }
+                Text(d.title, color = White, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
             }
         }
     }
@@ -236,32 +254,31 @@ private fun FaceScreen(d: Data, completed: Boolean, onChallengeTap: () -> Unit) 
 
 @Composable
 private fun Stat(value: String, label: String, color: Color) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    Row(verticalAlignment = Alignment.Bottom) {
         Text(value, color = color, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
-        Text(label, color = Grey, fontSize = 7.sp, letterSpacing = 1.sp)
+        Text(" $label", color = Grey, fontSize = 12.sp)
     }
 }
 
 @Composable
 private fun DetailScreen(d: Data, completed: Boolean, onDone: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().padding(start = 34.dp, end = 34.dp, top = 14.dp, bottom = 14.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 30.dp, end = 30.dp, top = 28.dp, bottom = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
     ) {
-        Text("${d.pillar.uppercase()} · +${d.xp} XP", color = Neon, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
-        Text(d.title, color = White, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center, maxLines = 2)
+        Text("${d.pillar.uppercase()} · +${d.xp} XP", color = Neon, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+        Text(d.title, color = White, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center)
         Spacer(Modifier.height(4.dp))
         Text(
             d.description,
-            color = Color(0xFFC9CEC4), fontSize = 12.sp, textAlign = TextAlign.Center, maxLines = 4,
+            color = Color(0xFFC9CEC4), fontSize = 12.sp, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(8.dp))
         if (!completed) {
             Button(
                 onClick = onDone,
                 colors = ButtonDefaults.buttonColors(backgroundColor = Neon, contentColor = Black),
-                modifier = Modifier.fillMaxWidth(0.9f).height(34.dp),
+                modifier = Modifier.fillMaxWidth(0.9f).heightIn(min = 48.dp),
             ) {
                 Text("MARK DONE", color = Black, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
             }
