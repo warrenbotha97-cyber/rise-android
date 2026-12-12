@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace = "app.rise.wear"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.rise.dailypeak"
         minSdk = 26
-        targetSdk = 34
-        versionCode = 6
-        versionName = "0.6.0"
+        targetSdk = 35
+        versionCode = 7
+        versionName = "0.7.0"
     }
     signingConfigs {
         create("upload") {

@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace = "app.rise.wear.faceclassic"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "app.rise.wear.face.classic"
         minSdk = 33
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
     }
