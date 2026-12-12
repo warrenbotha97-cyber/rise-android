@@ -1,0 +1,39 @@
+--- step 1
+LABELS: ['watch face picker', 'big time', 'activate big time', 'rise digital', 'activate rise digital', 'add new', 'move watch face left']
+NOMATCH
+--- step 2
+LABELS: ['watch face picker', 'rise digital', 'activate rise digital', 'add new', 'add watch face']
+TAP add watch face add watch face 191 170
+--- step 3
+LABELS: ['watch face picker', 'add', 'abstract', 'analog']
+NOMATCH
+--- step 4
+LABELS: ['watch face picker', 'add', 'abstract', 'analog', 'big time', 'classic']
+NOMATCH
+--- step 5
+LABELS: ['watch face picker', 'add', 'big time', 'classic']
+NOMATCH
+--- step 6
+LABELS: ['watch face picker', 'add', 'concentric', 'dial']
+NOMATCH
+--- step 7
+LABELS: ['watch face picker', 'add', 'concentric', 'dial', 'everyday', 'index']
+NOMATCH
+--- step 8
+LABELS: ['watch face picker', 'add', 'everyday', 'index', 'ink', 'pacific']
+NOMATCH
+--- step 9
+LABELS: ['watch face picker', 'add', 'ink', 'pacific', 'pilot', 'pilot bold']
+NOMATCH
+--- step 10
+LABELS: ['watch face picker', 'add', 'pilot', 'pilot bold']
+NOMATCH
+--- step 11
+LABELS: ['watch face picker', 'add', 'pilot', 'pilot bold', 'prime', 'radial']
+NOMATCH
+--- step 12
+LABELS: ['watch face picker', 'add', 'prime', 'radial', 'rise classic', 'rise digital']
+TAP rise classic rise classic 100 299
+--- step 13
+LABELS: ['watch face picker', 'rise digital', 'activate rise digital', 'rise classic', 'activate rise classic', 'add new', 'move watch face left']
+TAP rise classic rise classic 192 151

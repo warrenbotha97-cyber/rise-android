@@ -1,0 +1,60 @@
+    NotificationRecord(0x058bf680: pkg=com.rise.dailypeak user=UserHandle{0} id=2147483647 tag=ranker_group importance=4 key=0|com.rise.dailypeak|2147483647|ranker_group|10088|ranker_group: Notification(channel=rise_morning shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x700 color=0x00000000 groupKey=ranker_group vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=com.rise.dailypeak id=0x7f060068)
+    NotificationRecord(0x087f705f: pkg=com.rise.dailypeak user=UserHandle{0} id=3 tag=null importance=4 key=0|com.rise.dailypeak|3|null|10088: Notification(channel=rise_evening shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x90 color=0x00000000 category=alarm vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=com.rise.dailypeak id=0x7f060068)
+                android.title=String (Finish strong.)
+                android.text=String (Your 12 day streak ends
+    NotificationRecord(0x03d4b37b: pkg=com.rise.dailypeak user=UserHandle{0} id=2 tag=null importance=4 key=0|com.rise.dailypeak|2|null|10088: Notification(channel=rise_midday shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x90 color=0x00000000 category=alarm vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=com.rise.dailypeak id=0x7f060068)
+                android.title=String (Still waiting.)
+                android.text=String (10 push-ups. 2 minutes.
+    NotificationRecord(0x0b710c57: pkg=com.rise.dailypeak user=UserHandle{0} id=1 tag=null importance=4 key=0|com.rise.dailypeak|1|null|10088: Notification(channel=rise_morning shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x90 color=0x00000000 category=alarm vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=com.rise.dailypeak id=0x7f060068)
+                android.title=String (Time to rise.)
+                android.text=String (Today: 10 push-ups.
+    NotificationRecord(0x097cc562: pkg=android user=UserHandle{-1} id=2147483647 tag=ranker_group importance=3 key=-1|android|2147483647|ranker_group|1000|ranker_group: Notification(channel=PHYSICAL_KEYBOARD shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x702 color=0x00000000 groupKey=ranker_group vis=PRIVATE))
+    NotificationRecord(0x02c9ffb0: pkg=android user=UserHandle{-1} id=19 tag=null importance=3 key=-1|android|19|null|1000: Notification(channel=PHYSICAL_KEYBOARD shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE))
+                android.title=String (Configure physical keyboard)
+                android.text=String (Tap to select language and layout)
+    NotificationRecord(0x09e5d5ae: pkg=android user=UserHandle{-1} id=55 tag=null importance=2 key=-1|android|55|null|1000: Notification(channel=DEVELOPER shortcut=null contentView=null vibrate=null sound=null tick defaults=0x0 flags=0x2 color=0x00000000 vis=PUBLIC))
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+    NotificationRecord(0x09c766dc: pkg=com.google.android.apps.wearable.systemui user=UserHandle{0} id=4369 tag=null importance=2 key=0|com.google.android.apps.wearable.systemui|4369|null|10074: Notification(channel=AmbientService shortcut=null contentView=null vibrate=null sound=null tick defaults=0x0 flags=0x160 color=0x00000000 vis=PRIVATE))
+                android.title=String (AmbientService)
+                android.text=String (AmbientService)
+      AppSettings: com.google.android.wearable.app (10042) importance=DEFAULT userSet=false
+      AppSettings: com.android.dynsystem (1000) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.dialer (10050) importance=DEFAULT userSet=false defaultAppLocked=true
+      AppSettings: com.google.android.apps.wearable.systemui (10074) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.apps.messaging (10062) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.wearable.sysui (10043) importance=DEFAULT userSet=false
+      AppSettings: android (1000) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.inputmethod.latin (10049) importance=DEFAULT userSet=false
+      AppSettings: com.android.server.telecom (1000) importance=DEFAULT userSet=false
+      AppSettings: com.android.networkstack.tethering (1073) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.gms (10068) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.bluetooth (1002) importance=DEFAULT userSet=false
+      AppSettings: com.rise.dailypeak (10088) importance=DEFAULT userSet=false
+      AppSettings: com.android.traceur (10063) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.deskclock (10051) importance=DEFAULT userSet=false
+      AppSettings: com.android.providers.media.module (10086) importance=DEFAULT userSet=false
+      AppSettings: com.android.phone (1001) importance=DEFAULT userSet=false
+      AppSettings: com.android.vending (10047) importance=DEFAULT userSet=false
+      AppSettings: com.android.providers.downloads (10034) importance=DEFAULT userSet=false
+      AppSettings: com.android.cts.priv.ctsshim (10048) importance=NONE userSet=false
+      AppSettings: com.google.android.ext.services (10087) importance=NONE userSet=false
+      AppSettings: com.google.android.wearable.setupwizard (10040) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.configupdater (10066) importance=DEFAULT userSet=false
+      AppSettings: com.android.safetycenter.resources (10083) importance=NONE userSet=false
+      AppSettings: com.google.android.adservices.api (10075) importance=DEFAULT userSet=false
+      AppSettings: com.android.modulemetadata (10069) importance=NONE userSet=false
+      AppSettings: com.google.android.marvin.talkback (10064) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.apps.wearable.settings (1000) importance=DEFAULT userSet=false
+      AppSettings: com.android.statementservice (10032) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.permissioncontroller (10084) importance=DEFAULT userSet=false
+      AppSettings: com.android.wearable.resources (10060) importance=DEFAULT userSet=false
+      AppSettings: com.android.providers.settings (1000) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.wearable.protolayout.renderer (10065) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.contacts (10067) importance=DEFAULT userSet=false
+      AppSettings: com.google.android.packageinstaller (10039) importance=DEFAULT userSet=false
+      AppSettings: com.android.managedprovisioning (10033) importance=DEFAULT userSet=false

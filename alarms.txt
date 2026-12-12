@@ -1,0 +1,30 @@
+    RTC_WAKEUP #15: Alarm{c924c3a type 0 origWhen 1797080400000 whenElapsed 15743428 com.rise.dailypeak}
+      tag=*walarm*:com.rise.dailypeak/app.rise.wear.AlertReceiver
+      type=RTC_WAKEUP origWhen=2026-12-12 13:00:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+4h15m30s307ms app_standby=-4s34ms device_idle=-- battery_saver=-4s34ms tare=-4s34ms
+      whenElapsed=+4h15m30s307ms maxWhenElapsed=+5h15m30s307ms
+      operation=PendingIntent{c6050eb: PendingIntentRecord{e6c3e48 com.rise.dailypeak broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.is_alarm=true, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1}]
+    ELAPSED_WAKEUP #16: Alarm{2c0a4e1 type 2 origWhen 21600000 whenElapsed 21600000 com.android.providers.calendar}
+      tag=*walarm*:com.android.providers.calendar.intent.CalendarProvider2
+--
+    RTC_WAKEUP #18: Alarm{be3f263 type 0 origWhen 1797103800000 whenElapsed 39143428 com.rise.dailypeak}
+      tag=*walarm*:com.rise.dailypeak/app.rise.wear.AlertReceiver
+      type=RTC_WAKEUP origWhen=2026-12-12 19:30:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+10h45m30s307ms app_standby=-4s33ms device_idle=-- battery_saver=-4s33ms tare=-4s33ms
+      whenElapsed=+10h45m30s307ms maxWhenElapsed=+11h45m30s307ms
+      operation=PendingIntent{f7a8e60: PendingIntentRecord{cd00f19 com.rise.dailypeak broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.is_alarm=true, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1}]
+    ELAPSED #19: Alarm{f863bde type 3 origWhen 43200000 whenElapsed 43200000 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms.fitness.trim
+--
+    RTC_WAKEUP #29: Alarm{4f4ff54 type 0 origWhen 1797120300000 whenElapsed 55643428 com.rise.dailypeak}
+      tag=*walarm*:com.rise.dailypeak/app.rise.wear.AlertReceiver
+      type=RTC_WAKEUP origWhen=2026-12-13 00:05:00.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+      policyWhenElapsed: requester=+15h20m30s307ms app_standby=-4s33ms device_idle=-- battery_saver=-4s33ms tare=-4s33ms
+      whenElapsed=+15h20m30s307ms maxWhenElapsed=+16h20m30s307ms
+      operation=PendingIntent{1147efd: PendingIntentRecord{91957f2 com.rise.dailypeak broadcastIntent}}
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=false, android:broadcast.temporaryAppAllowlistReasonCode=-1, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.is_alarm=true, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=1}]
+    ELAPSED_WAKEUP #30: Alarm{fc25e43 type 2 origWhen 75628934 whenElapsed 75628934 com.android.networkstack}
+      tag=*walarm*:DhcpClient.wlan0.REBIND
+--

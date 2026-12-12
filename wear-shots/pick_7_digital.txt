@@ -1,0 +1,60 @@
+--- step 1
+LABELS: ['watch face picker', 'concentric', 'activate concentric', 'utility', 'activate utility', 'edit watch face', 'move watch face right']
+NOMATCH
+--- step 2
+LABELS: ['watch face picker', 'concentric', 'activate concentric', 'utility', 'activate utility', 'classic', 'activate classic', 'move watch face left', 'edit watch face', 'move watch face right']
+NOMATCH
+--- step 3
+LABELS: ['watch face picker', 'utility', 'activate utility', 'classic', 'activate classic', 'everyday', 'activate everyday', 'move watch face left', 'edit watch face', 'move watch face right']
+NOMATCH
+--- step 4
+LABELS: ['watch face picker', 'classic', 'activate classic', 'everyday', 'activate everyday', 'radial', 'activate radial', 'move watch face left', 'edit watch face', 'move watch face right']
+NOMATCH
+--- step 5
+LABELS: ['watch face picker', 'everyday', 'activate everyday', 'radial', 'activate radial', 'track', 'activate track', 'move watch face left', 'edit watch face', 'move watch face right']
+NOMATCH
+--- step 6
+LABELS: ['watch face picker', 'radial', 'activate radial', 'track', 'activate track', 'pilot bold', 'activate pilot bold', 'move watch face left', 'edit watch face', 'move watch face right']
+NOMATCH
+--- step 7
+LABELS: ['watch face picker', 'track', 'activate track', 'pilot bold', 'activate pilot bold', 'big time', 'activate big time', 'move watch face left', 'edit watch face', 'move watch face right']
+NOMATCH
+--- step 8
+LABELS: ['watch face picker', 'pilot bold', 'activate pilot bold', 'big time', 'activate big time', 'add new', 'move watch face left', 'edit watch face']
+NOMATCH
+--- step 9
+LABELS: ['watch face picker', 'big time', 'activate big time', 'add new', 'add watch face']
+TAP add watch face add watch face 191 170
+--- step 10
+LABELS: ['watch face picker', 'add', 'abstract', 'analog']
+NOMATCH
+--- step 11
+LABELS: ['watch face picker', 'add', 'abstract', 'analog', 'big time', 'classic']
+NOMATCH
+--- step 12
+LABELS: ['watch face picker', 'add', 'big time', 'classic']
+NOMATCH
+--- step 13
+LABELS: ['watch face picker', 'add', 'concentric', 'dial']
+NOMATCH
+--- step 14
+LABELS: ['watch face picker', 'add', 'concentric', 'dial', 'everyday', 'index']
+NOMATCH
+--- step 15
+LABELS: ['watch face picker', 'add', 'everyday', 'index', 'ink', 'pacific']
+NOMATCH
+--- step 16
+LABELS: ['watch face picker', 'add', 'ink', 'pacific', 'pilot', 'pilot bold']
+NOMATCH
+--- step 17
+LABELS: ['watch face picker', 'add', 'pilot', 'pilot bold']
+NOMATCH
+--- step 18
+LABELS: ['watch face picker', 'add', 'pilot', 'pilot bold', 'prime', 'radial']
+NOMATCH
+--- step 19
+LABELS: ['watch face picker', 'add', 'prime', 'radial', 'rise classic', 'rise digital']
+TAP rise digital rise digital 284 301
+--- step 20
+LABELS: ['watch face picker', 'big time', 'activate big time', 'rise digital', 'activate rise digital', 'add new', 'move watch face left']
+TAP rise digital rise digital 192 151
