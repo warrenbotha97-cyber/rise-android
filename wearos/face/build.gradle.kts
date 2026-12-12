@@ -13,7 +13,21 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    signingConfigs {
+        create("upload") {
+            val ks = System.getenv("RISE_KEYSTORE_FILE")
+            if (!ks.isNullOrEmpty()) {
+                storeFile = file(ks)
+                storePassword = System.getenv("RISE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RISE_KEY_ALIAS")
+                keyPassword = System.getenv("RISE_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            isMinifyEnabled = false
+            if (!System.getenv("RISE_KEYSTORE_FILE").isNullOrEmpty()) signingConfig = signingConfigs.getByName("upload")
+        }
     }
 }
