@@ -78,6 +78,26 @@ cat > /tmp/prefs.xml <<XML
 XML
 adb push /tmp/prefs.xml /data/local/tmp/prefs.xml
 adb shell "run-as com.rise.dailypeak sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > "$OUT/seed.txt" 2>&1
+# ---- App screens with the seeded data (offline, so the fake token is not rejected) ----
+adb shell svc wifi disable > /dev/null 2>&1; adb shell svc data disable > /dev/null 2>&1
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell am start -W -n com.rise.dailypeak/app.rise.wear.MainActivity > /dev/null 2>&1
+sleep 6
+shot app_1_face
+tap_text "push-ups"
+sleep 2
+shot app_2_detail
+adb shell input swipe 190 300 190 80 300
+sleep 1
+shot app_2b_detail_scrolled
+tap_text "MARK DONE"
+sleep 1
+shot app_3_done
+sleep 3
+shot app_4_after
+adb shell am force-stop com.rise.dailypeak
+adb shell svc wifi enable > /dev/null 2>&1; adb shell svc data enable > /dev/null 2>&1
+adb shell "run-as com.rise.dailypeak sh -c 'cp /data/local/tmp/prefs.xml shared_prefs/rise.xml'" > /dev/null 2>&1
 # ---- Drive the on-screen watch face picker ----
 cat > /tmp/pick.py <<'PY'
 import re, subprocess, sys
