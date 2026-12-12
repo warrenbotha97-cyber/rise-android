@@ -1,0 +1,1 @@
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] pkg=to cmp=com.rise.dailypeak/app.rise.wear.FlashActivity (has extras) }

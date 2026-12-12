@@ -1,0 +1,4 @@
+package:com.rise.dailypeak
+package:app.rise.wear.face.digital
+package:app.rise.wear.face.fitness
+package:app.rise.wear.face.classic

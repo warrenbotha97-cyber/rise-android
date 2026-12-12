@@ -1,0 +1,60 @@
+12-12 19:34:45.579  4383  4895 I DWF:DeclarativeWatchFaceRuntime: complication primaryProvider : ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}
+12-12 19:34:45.580  4383  4895 I DWF:DeclarativeWatchFaceRuntime: createWatchFaceFuture: headless(false), runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1@7626686
+12-12 19:34:45.580  4383  4383 E ActivityThread: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0 has leaked ServiceConnection v1.h@797e1e2 that was originally bound here
+12-12 19:34:45.580  4383  4383 E ActivityThread: android.app.ServiceConnectionLeaked: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0 has leaked ServiceConnection v1.h@797e1e2 that was originally bound here
+12-12 19:34:45.581  4383  4383 E ActivityThread: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0 has leaked ServiceConnection v1.h@88c8871 that was originally bound here
+12-12 19:34:45.581  4383  4383 E ActivityThread: android.app.ServiceConnectionLeaked: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0 has leaked ServiceConnection v1.h@88c8871 that was originally bound here
+12-12 19:34:45.581  4383  4383 E ActivityThread: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0 has leaked ServiceConnection v1.h@923757e that was originally bound here
+12-12 19:34:45.581  4383  4383 E ActivityThread: android.app.ServiceConnectionLeaked: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0 has leaked ServiceConnection v1.h@923757e that was originally bound here
+12-12 19:34:45.582  4383  4383 D WallpaperService: Wallpaper has updated the surface:WallpaperInfo{com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1, settings: null}
+12-12 19:34:45.582  4383  4383 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1@7626686
+12-12 19:34:45.587   786  1100 D WearServices: [DataRequester]cancelScheduledUpdates ComplicationConfig{id=23, watchFaceId=WatchFaceId[app.rise.wear.face.digital,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:34:45.587   786  1100 D WearServices: [DataRequester]sendDeactivationNotice ComplicationConfig{id=23, watchFaceId=WatchFaceId[app.rise.wear.face.digital,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:34:45.591  4383  4383 I DWF:DeclarativeWatchFaceRuntime: update pending complication data: headless(false), runtime: t2.c@c37bc3f
+12-12 19:34:45.594   786  1100 D WearServices: [DataRequester]sendActivationNotice ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:34:45.595   786  1100 D WearServices: [DataRequester]Scheduling job for ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true} delay=-1 jobId=1000001
+12-12 19:34:45.605   786  1100 D WearServices: [SynchronousComplicationSessionController]onComplicationActivated config=ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:34:45.628   786  1100 D WearServices: [DataRequester]cancelScheduledUpdates ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:34:45.630   786  1100 D WearServices: [DataRequester]requestUpdateFromProvider ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:34:45.750  4383  4383 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1@7626686
+12-12 19:36:23.268   786   960 D DeclarativeWatchFaceResolver: Checking dwf version of app.rise.wear.face.fitness: isInteger - true; value: 1; result: true.
+12-12 19:36:23.269   786   960 D DeclarativeWatchFaceResolver: Checking dwf version of app.rise.wear.face.fitness: isInteger - true; value: 1; result: true.
+12-12 19:36:23.272  4383  4896 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: app.rise.wear.face.fitness
+12-12 19:36:23.276  4383  4896 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-12 19:36:23.278  4383  4896 I DWF:DeclarativeWatchFaceRuntime: createComplicationSlotsManager: runtime: t2.d@991b4c9
+12-12 19:36:23.278  4383  4896 I DWF:DeclarativeWatchFaceRuntime: complication primaryProvider : ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}
+12-12 19:36:23.278  4383  4896 I DWF:DeclarativeWatchFaceRuntime: complication defaultProvider : 4
+12-12 19:36:23.279  4383  4896 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: app.rise.wear.face.fitness
+12-12 19:36:23.282  4383  4896 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-12 19:36:23.289   786   960 D DeclarativeWatchFaceResolver: Checking dwf version of app.rise.wear.face.fitness: isInteger - true; value: 1; result: true.
+12-12 19:36:23.292  4383  4896 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: app.rise.wear.face.fitness
+12-12 19:36:23.295  4383  4896 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-12 19:36:23.315   786   960 D DeclarativeWatchFaceResolver: Checking dwf version of app.rise.wear.face.fitness: isInteger - true; value: 1; result: true.
+12-12 19:36:27.243   786   960 D DeclarativeWatchFaceResolver: Checking dwf version of app.rise.wear.face.fitness: isInteger - true; value: 1; result: true.
+12-12 19:36:27.244   786   961 D DeclarativeWatchFaceResolver: Checking dwf version of app.rise.wear.face.fitness: isInteger - true; value: 1; result: true.
+12-12 19:36:27.245   786   961 D DeclarativeWatchFaceResolver: Checking dwf version of app.rise.wear.face.fitness: isInteger - true; value: 1; result: true.
+12-12 19:36:27.248   786   961 D WearServices: [WallpaperCommitter]commitWallpaperChange to ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0}
+12-12 19:36:27.248   462   669 V WallpaperManagerService: setWallpaperComponent name=ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0}
+12-12 19:36:27.248   462   669 V WallpaperManagerService: bindWallpaperComponentLocked: componentName=ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0}
+12-12 19:36:27.255   682   734 D SysUI   : [AndroidXWFEngine]Initial setup to SysUiWatchFaceId[app.rise.wear.face.classic,null]
+12-12 19:36:27.257   682   734 W SysUI   : [AndroidXWFEngine]Cannot initialize watch face client for AndroidXSysUiWatchFace {component=SysUiWatchFaceId[app.rise.wear.face.classic,null], favId=10, instanceId=wfId-10}
+12-12 19:36:27.257   462   930 W InputManager-JNI: Input channel object '6489657 com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1 (client)' was disposed without first being removed with the input manager!
+12-12 19:36:27.266  4383  5401 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: app.rise.wear.face.fitness
+12-12 19:36:27.276   786  2496 D WearServices: [SynchronousComplicationSessionController]onComplicationDeactivated config=ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:36:27.279   786  2496 D WearServices: [DataRequester]cancelScheduledUpdates ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:36:27.280  4383  5401 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-12 19:36:27.279   786  2496 D WearServices: [DataRequester]sendDeactivationNotice ComplicationConfig{id=25, watchFaceId=WatchFaceId[app.rise.wear.face.classic,null], watchFaceSlotId=11, provider=ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}, type=4, configActionPending=false, enabled=true}
+12-12 19:36:27.281  4383  5401 I DWF:DeclarativeWatchFaceRuntime: createComplicationSlotsManager: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0@b33a330
+12-12 19:36:27.286  4383  5401 I DWF:DeclarativeWatchFaceRuntime: complication primaryProvider : ComponentInfo{com.rise.dailypeak/app.rise.wear.ChallengeComplicationService}
+12-12 19:36:27.286  4383  5401 I DWF:DeclarativeWatchFaceRuntime: complication defaultProvider : 4
+12-12 19:36:27.288  4383  4383 E ActivityThread: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1 has leaked ServiceConnection v1.h@724d34b that was originally bound here
+12-12 19:36:27.288  4383  4383 E ActivityThread: android.app.ServiceConnectionLeaked: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1 has leaked ServiceConnection v1.h@724d34b that was originally bound here
+12-12 19:36:27.291  4383  5401 I DWF:DeclarativeWatchFaceRuntime: createWatchFaceFuture: headless(false), runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0@b33a330
+12-12 19:36:27.292  4383  4383 E ActivityThread: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1 has leaked ServiceConnection v1.h@a5e332f that was originally bound here
+12-12 19:36:27.292  4383  4383 E ActivityThread: android.app.ServiceConnectionLeaked: Service com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1 has leaked ServiceConnection v1.h@a5e332f that was originally bound here
+12-12 19:36:27.294  4383  4383 D WallpaperService: Wallpaper has updated the surface:WallpaperInfo{com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0, settings: null}
+12-12 19:36:27.294  4383  4383 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0@b33a330
+12-12 19:36:27.294  4383  4383 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0@b33a330
+12-12 19:36:27.296  4383  4383 I DWF:DeclarativeWatchFaceRuntime: update pending complication data: headless(false), runtime: t2.c@fb800f4
+12-12 19:36:27.422  4383  4383 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0@b33a330
+12-12 19:36:27.422  4383  4383 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0@b33a330

@@ -1,0 +1,3 @@
+Broadcasting: Intent { flg=0x400000 cmp=com.rise.dailypeak/app.rise.wear.AlertReceiver (has extras) }
+Broadcast completed: result=0
+3

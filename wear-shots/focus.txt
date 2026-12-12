@@ -1,0 +1,2 @@
+  mCurrentFocus=Window{19579cb u0 com.rise.dailypeak/app.rise.wear.MainActivity}
+  mFocusedApp=ActivityRecord{e8122af u0 com.rise.dailypeak/app.rise.wear.MainActivity} t6}

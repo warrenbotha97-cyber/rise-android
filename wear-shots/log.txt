@@ -1,0 +1,104 @@
+--------- beginning of system
+12-12 19:30:24.698   462   462 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.wear.services/.notification.stream.listener.NotificationCollectorService } U=0: not found
+12-12 19:30:24.699   462   462 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.wear.services/.notification.stream.listener.NotificationCollectorService } U=0: not found
+12-12 19:30:24.700   462   462 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.wearable.media.sessions/com.google.android.clockwork.media.sessionlistener.MediaNotificationListenerService } U=0: not found
+12-12 19:30:25.460   462   462 W ActivityManager: Too early to start/bind service in system_server: Phase=550 ComponentInfo{com.android.server.telecom/com.android.server.telecom.components.TelecomService}
+12-12 19:30:25.460   462   462 W ActivityManager: Too early to start/bind service in system_server: Phase=550 ComponentInfo{com.android.server.telecom/com.android.server.telecom.components.TelecomService}
+12-12 19:30:25.509   462   491 W ActivityManager: com.google.android.wearable.sysui inode == 0 (b/152760674)
+12-12 19:30:25.509   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:25.519   462   491 W ActivityManager: com.google.android.permissioncontroller inode == 0 (b/152760674)
+12-12 19:30:25.519   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:25.621   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.282   462   491 W ActivityManager: android inode == 0 (b/152760674)
+12-12 19:30:26.282   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.474   462   491 W ActivityManager: com.android.networkstack inode == 0 (b/152760674)
+12-12 19:30:26.474   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.724   462   491 W ActivityManager: com.google.android.bluetooth inode == 0 (b/152760674)
+12-12 19:30:26.724   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.744   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.804   462   491 W ActivityManager: com.google.android.apps.wearable.systemui inode == 0 (b/152760674)
+12-12 19:30:26.804   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.950   462   491 W ActivityManager: Slow operation: 149ms so far, now at startProcess: done updating battery stats
+12-12 19:30:26.951   462   491 W ActivityManager: Slow operation: 149ms so far, now at startProcess: building log message
+12-12 19:30:26.951   462   491 W ActivityManager: Slow operation: 149ms so far, now at startProcess: starting to update pids map
+12-12 19:30:26.951   462   491 W ActivityManager: Slow operation: 150ms so far, now at startProcess: done updating pids map
+12-12 19:30:26.951   462   491 W ActivityManager: Slow operation: 148ms so far, now at startProcess: asking zygote to start proc
+12-12 19:30:26.951   462   491 W ActivityManager: com.android.se inode == 0 (b/152760674)
+12-12 19:30:26.951   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.957   462   491 W ActivityManager: Slow operation: 154ms so far, now at startProcess: returned from zygote!
+12-12 19:30:26.962   462   491 W ActivityManager: Slow operation: 159ms so far, now at startProcess: done updating battery stats
+12-12 19:30:26.962   462   491 W ActivityManager: Slow operation: 159ms so far, now at startProcess: building log message
+12-12 19:30:26.962   462   491 W ActivityManager: Slow operation: 159ms so far, now at startProcess: starting to update pids map
+12-12 19:30:26.962   462   491 W ActivityManager: Slow operation: 159ms so far, now at startProcess: done updating pids map
+12-12 19:30:26.962   462   491 W ActivityManager: Slow operation: 158ms so far, now at startProcess: asking zygote to start proc
+12-12 19:30:26.962   462   491 W ActivityManager: com.android.mms.service inode == 0 (b/152760674)
+12-12 19:30:26.962   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.966   462   491 W ActivityManager: Slow operation: 162ms so far, now at startProcess: returned from zygote!
+12-12 19:30:26.967   462   491 W ActivityManager: Slow operation: 162ms so far, now at startProcess: done updating battery stats
+12-12 19:30:26.967   462   491 W ActivityManager: Slow operation: 163ms so far, now at startProcess: building log message
+12-12 19:30:26.967   462   491 W ActivityManager: Slow operation: 163ms so far, now at startProcess: starting to update pids map
+12-12 19:30:26.967   462   491 W ActivityManager: Slow operation: 163ms so far, now at startProcess: done updating pids map
+12-12 19:30:26.967   462   491 W ActivityManager: com.google.android.wearable.setupwizard inode == 0 (b/152760674)
+12-12 19:30:26.967   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:26.972   462   462 W ActivityManager: Unable to start service Intent { flg=0x100 cmp=com.android.systemui/.SystemUIService } U=0: not found
+12-12 19:30:27.216   462   930 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.wearable.BIND pkg=com.google.android.gms } U=0: not found
+12-12 19:30:27.223   462   930 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@89caaa2
+12-12 19:30:27.818   462   462 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.wear.services/.notification.stream.listener.NotificationCollectorService } U=0: not found
+12-12 19:30:27.819   462   462 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.wearable.media.sessions/com.google.android.clockwork.media.sessionlistener.MediaNotificationListenerService } U=0: not found
+12-12 19:30:28.102   462  1030 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.wearable.BIND pkg=com.google.android.gms } U=0: not found
+12-12 19:30:28.102   462  1030 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@33d6034
+12-12 19:30:28.685   462   482 W ActivityManager: UserLifecycleEvent 4 received without an active userJourneySession.
+12-12 19:30:28.685   462   491 W ActivityManager: com.google.android.ext.services inode == 0 (b/152760674)
+12-12 19:30:28.686   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:28.689   462   482 W ActivityManager: UserLifecycleEvent 5 received without an active userJourneySession.
+12-12 19:30:28.720   462   491 W ActivityManager: android inode == 0 (b/152760674)
+12-12 19:30:28.720   462   491 W ActivityManager: com.google.android.gms inode == 0 (b/152760674)
+12-12 19:30:28.755   462   491 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating battery stats
+12-12 19:30:28.755   462   491 W ActivityManager: Slow operation: 60ms so far, now at startProcess: building log message
+12-12 19:30:28.755   462   491 W ActivityManager: Slow operation: 60ms so far, now at startProcess: starting to update pids map
+12-12 19:30:28.755   462   491 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating pids map
+12-12 19:30:28.889   462   490 W ActivityManager: UserLifecycleEvent 5 received without an active userJourneySession.
+12-12 19:30:28.889   462   490 W ActivityManager: UserLifecycleEvent 6 received without an active userJourneySession.
+12-12 19:30:29.627   462   675 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.gservices.START pkg=com.google.android.gms } U=0: not found
+12-12 19:30:29.627   462   675 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@fe913d6
+12-12 19:30:29.677   462   489 W ActivityManager: Unable to start service Intent { cmp=com.android.printspooler/.model.PrintSpoolerService } U=0: not found
+12-12 19:30:32.026   462   772 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+12-12 19:30:32.262   462   609 W ActivityManager: Unable to start service Intent { act=com.google.android.wearable.action.BIND_WATCH_FACE pkg=com.google.android.apps.wearable.systemui } U=0: not found
+12-12 19:30:33.639   462   491 W ActivityManager: Slow operation: 155ms so far, now at startProcess: asking zygote to start proc
+12-12 19:30:33.937   462   491 W ActivityManager: Slow operation: 339ms so far, now at startProcess: returned from zygote!
+12-12 19:30:33.937   462   491 W ActivityManager: Slow operation: 453ms so far, now at startProcess: done updating battery stats
+12-12 19:30:33.937   462   491 W ActivityManager: Slow operation: 453ms so far, now at startProcess: building log message
+12-12 19:30:33.937   462   491 W ActivityManager: Slow operation: 453ms so far, now at startProcess: starting to update pids map
+12-12 19:30:33.937   462   491 W ActivityManager: Slow operation: 453ms so far, now at startProcess: done updating pids map
+--------- beginning of main
+12-12 19:30:34.356   462   550 E ActivityManager: Sending non-protected broadcast com.android.bluetooth.btservice.BLUETOOTH_COUNTER_METRICS_ACTION from system uid 1002 pkg com.google.android.bluetooth
+12-12 19:30:34.356   462   550 E ActivityManager: java.lang.Throwable
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.am.ActivityManagerService.checkBroadcastFromSystem(ActivityManagerService.java:13607)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:14325)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentInPackage(ActivityManagerService.java:14523)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.am.ActivityManagerService$LocalService.broadcastIntentInPackage(ActivityManagerService.java:17060)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.am.PendingIntentRecord.sendInner(PendingIntentRecord.java:526)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.am.PendingIntentRecord.sendWithResult(PendingIntentRecord.java:311)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.am.ActivityManagerService.sendIntentSender(ActivityManagerService.java:5434)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at android.app.PendingIntent.sendAndReturnResult(PendingIntent.java:1012)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at android.app.PendingIntent.send(PendingIntent.java:983)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.alarm.AlarmManagerService$DeliveryTracker.deliverLocked(AlarmManagerService.java:5540)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.alarm.AlarmManagerService.deliverAlarmsLocked(AlarmManagerService.java:4442)
+12-12 19:30:34.356   462   550 E ActivityManager: 	at com.android.server.alarm.AlarmManagerService$AlarmThread.run(AlarmManagerService.java:4753)
+12-12 19:30:36.904   462  1946 W ActivityManager: Unable to start service Intent { act=com.google.android.ims.JibeService cmp=com.google.android.apps.messaging/com.google.android.ims.service.JibeService } U=0: not found
+12-12 19:30:36.906   462  1946 W ActivityManager: Unable to start service Intent { act=com.google.android.ims.rcs.engine.IRcsEngineTemporaryController cmp=com.google.android.apps.messaging/com.google.android.ims.service.JibeService (has extras) } U=0: not found
+12-12 19:30:39.688   462   489 W ActivityManager: Unable to start service Intent { cmp=com.android.printspooler/.model.PrintSpoolerService } U=0: not found
+12-12 19:30:40.212   462  1030 W ActivityManager: Unable to start service Intent { cmp=com.google.android.gms/.dck.service.DckPersistentService } U=0: not found
+12-12 19:30:40.360   462   490 W ActivityManager: UserLifecycleEvent 6 received without an active userJourneySession.
+12-12 19:30:41.135   462   491 W ActivityManager: Slow operation: 74ms so far, now at startProcess: returned from zygote!
+12-12 19:30:41.141   462   491 W ActivityManager: Slow operation: 80ms so far, now at startProcess: done updating battery stats
+12-12 19:30:41.141   462   491 W ActivityManager: Slow operation: 80ms so far, now at startProcess: building log message
+12-12 19:30:41.141   462   491 W ActivityManager: Slow operation: 80ms so far, now at startProcess: starting to update pids map
+12-12 19:30:41.141   462   491 W ActivityManager: Slow operation: 80ms so far, now at startProcess: done updating pids map
+12-12 19:30:42.249   462   609 W ActivityManager: Permission Denial: Accessing service com.android.vending/com.google.android.finsky.externalreferrer.GetInstallReferrerService from pid=1428, uid=10063 requires com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
+12-12 19:30:42.260   462  1284 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@e9ee090
+12-12 19:30:44.224   462   476 W ActivityManager: Unable to start service Intent { cmp=com.google.android.gms/.dck.service.DckPersistentService } U=0: not found
+12-12 19:30:44.243   462  1284 W ActivityManager: Unable to start service Intent { cmp=com.google.android.gms/.fido.authenticator.service.AuthenticatorService } U=0: not found
+12-12 19:30:44.474   462  1284 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.nearby.discovery:ACTION_INIT_MESSAGES_PATH cmp=com.google.android.gms/.nearby.discovery.service.DiscoveryService } U=0: not found
+12-12 19:30:45.971   462  2192 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+12-12 19:30:51.381   462  1030 W ActivityManager: Unable to start service Intent { cmp=com.google.android.gms/.fido.fido2.pollux.CableAuthenticatorService } U=0: not found
