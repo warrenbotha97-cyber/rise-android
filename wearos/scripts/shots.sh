@@ -10,6 +10,7 @@ adb shell dumpsys battery unplug
 adb shell dumpsys battery set level 80
 sleep 3
 adb shell input keyevent KEYCODE_WAKEUP
+adb shell pm grant com.rise.dailypeak android.permission.POST_NOTIFICATIONS || true
 adb shell am start -W -n com.rise.dailypeak/app.rise.wear.MainActivity
 for i in $(seq 1 40); do
   if adb shell dumpsys window | grep -E "mCurrentFocus" | grep -q "com.rise.dailypeak"; then break; fi
