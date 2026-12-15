@@ -54,12 +54,24 @@ jobs:
           for name in (
               "android.permission.POST_NOTIFICATIONS",
               "android.permission.SCHEDULE_EXACT_ALARM",
-              "android.permission.USE_EXACT_ALARM",
               "android.permission.RECEIVE_BOOT_COMPLETED",
           ):
               if name not in s:
                   perm = '    <uses-permission android:name="%s" />\n' % name
                   s = s.replace("</manifest>", perm + "</manifest>")
+          open(p, "w").write(s)
+          EOF
+
+      - name: Remove USE_EXACT_ALARM (Play only allows it for alarm/calendar apps)
+        run: |
+          python3 - <<'EOF'
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          if "xmlns:tools" not in s:
+              s = s.replace("<manifest ", '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+          line = '    <uses-permission android:name="android.permission.USE_EXACT_ALARM" tools:node="remove" />\n'
+          if "USE_EXACT_ALARM" not in s:
+              s = s.replace("</manifest>", line + "</manifest>")
           open(p, "w").write(s)
           EOF
 
@@ -78,6 +90,14 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+
+      - name: Check the built APK has no USE_EXACT_ALARM (blocks publishing if it does)
+        run: |
+          AAPT2=$(ls $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -1)
+          $AAPT2 dump permissions android/app/build/outputs/apk/debug/app-debug.apk | tee perms.txt
+          if grep -q "USE_EXACT_ALARM" perms.txt; then echo "USE_EXACT_ALARM still present"; exit 1; fi
+          echo "--- how the notification plugin schedules (for the log)"
+          grep -rn "canScheduleExactAlarms\|setExactAndAllowWhileIdle\|setAndAllowWhileIdle" node_modules/@capacitor/local-notifications/android/src/main | head
 
       - name: Name the APK
         run: cp android/app/build/outputs/apk/debug/app-debug.apk RISE.apk
