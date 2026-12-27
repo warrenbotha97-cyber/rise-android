@@ -37,8 +37,8 @@ if adb logcat -d | grep -q "FATAL EXCEPTION"; then bad "fatal exception at start
 setprefs ""
 adb shell input keyevent KEYCODE_HOME
 sleep 2
-adb shell am start -a android.settings.SETTINGS
-sleep 3
+adb shell input keyevent KEYCODE_HOME
+sleep 2
 
 # 3. the alarm path: broadcast exactly what AlarmManager sends
 adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
@@ -57,7 +57,7 @@ TX=$(( W - BS - M + BS / 2 )); TY=$(( H / 3 + BS / 2 ))
 adb shell input tap $TX $TY
 sleep 2
 shot 2_card_open
-adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb shell uiautomator dump --windows /sdcard/ui.xml >/dev/null 2>&1
 adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1
 echo "--- ui texts"; grep -oE '(text|package)="[^"]*"' $OUT/ui.xml | sort | uniq -c | sort -rn | head -25
 if grep -q "CHECK IN" $OUT/ui.xml 2>/dev/null; then ok "card shows CHECK IN"; else bad "card text not found"; fi
