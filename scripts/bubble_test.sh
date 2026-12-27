@@ -39,7 +39,7 @@ sleep 3
 adb shell am force-stop $PKG   # worst case: the app process is gone, only the alarm wakes it
 
 # 3. the alarm path: broadcast exactly what AlarmManager sends
-adb shell run-as $PKG am broadcast -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
+adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
 sleep 4
 shot 1_bubble_over_settings
 if adb shell dumpsys activity services $PKG | grep -q BubbleService; then ok "bubble service is running"; else bad "bubble service not running"; fi
@@ -71,7 +71,7 @@ if adb shell dumpsys activity services $PKG | grep -q BubbleService; then bad "s
 if adb shell run-as $PKG cat shared_prefs/rise_bubble.xml | grep -q done_date; then ok "answer saved for today"; else bad "answer not saved"; fi
 
 # 6. DONE today means the alarm must not show it again today
-adb shell run-as $PKG am broadcast -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
+adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
 sleep 3
 if adb shell dumpsys activity services $PKG | grep -q BubbleService; then bad "bubble came back after DONE"; else ok "no repeat after DONE"; fi
 
@@ -84,7 +84,7 @@ adb shell run-as $PKG sh -c 'cat > shared_prefs/rise_bubble.xml' <<'XML'
 </map>
 XML
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
-adb shell run-as $PKG am broadcast -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
+adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
 sleep 3
 if adb shell dumpsys activity services $PKG | grep -q BubbleService; then bad "bubble shown without permission"; else ok "nothing drawn without the permission"; fi
 
