@@ -147,3 +147,15 @@ jobs:
         with:
           name: bubble-test
           path: bubble-shots/
+      - name: Save screenshots to the bubble-shots branch
+        if: always()
+        run: |
+          git config user.name "rise-ci"
+          git config user.email "ci@rise.invalid"
+          mkdir -p /tmp/shots && cp -r bubble-shots/. /tmp/shots/ || true
+          git checkout --orphan bubble-shots
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r /tmp/shots/. .
+          git add -A
+          git commit -m "Bubble emulator screenshots from run ${{ github.run_id }}" || true
+          git push -f origin bubble-shots

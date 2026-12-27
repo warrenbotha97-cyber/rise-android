@@ -47,6 +47,7 @@ shot 1_bubble_over_settings
 if adb shell dumpsys activity services $PKG | grep -q BubbleService; then ok "bubble service is running"; else bad "bubble service not running"; fi
 if adb shell dumpsys window windows | grep -q "$PKG"; then ok "bubble window exists"; else bad "no bubble window"; fi
 
+echo "--- window frames"; adb shell dumpsys window windows | grep -A6 "Window{.*$PKG" | grep -E "Window\{|mFrame|frame=|Frames" | head -12
 # 4. tap the bubble: it sits at the right edge, a third of the way down
 SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
 W=${SIZE%x*}; H=${SIZE#*x}
@@ -58,6 +59,7 @@ sleep 2
 shot 2_card_open
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
 adb pull /sdcard/ui.xml $OUT/ui.xml >/dev/null 2>&1
+echo "--- ui texts"; grep -oE '(text|package)="[^"]*"' $OUT/ui.xml | sort | uniq -c | sort -rn | head -25
 if grep -q "CHECK IN" $OUT/ui.xml 2>/dev/null; then ok "card shows CHECK IN"; else bad "card text not found"; fi
 if grep -q "Day 76" $OUT/ui.xml 2>/dev/null; then ok "card shows Day 76"; else bad "day not on card"; fi
 
