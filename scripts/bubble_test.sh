@@ -11,6 +11,15 @@ ok()   { echo "PASS: $1"; }
 bad()  { echo "FAIL: $1"; FAIL=1; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 
+
+setprefs() {  # $1 = extra xml lines; writes the setting the Profile switch would write
+  printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <boolean name=\"enabled\" value=\"true\" />\n    <int name=\"day\" value=\"76\" />\n%s</map>\n" "$1" > /tmp/rise_prefs.xml
+  adb push /tmp/rise_prefs.xml /data/local/tmp/rise_prefs.xml >/dev/null
+  adb shell chmod 644 /data/local/tmp/rise_prefs.xml
+  adb shell am force-stop $PKG
+  adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/rise_prefs.xml shared_prefs/rise_bubble.xml'"
+}
+
 adb install -r -g "$APK" || { echo "install failed"; exit 1; }
 adb logcat -c
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
@@ -25,18 +34,11 @@ adb logcat -d | grep -i "RiseBubble" | head -5
 if adb logcat -d | grep -q "FATAL EXCEPTION"; then bad "fatal exception at start"; adb logcat -d | grep -A15 "FATAL EXCEPTION" | head -40; fi
 
 # 2. turn the setting on (what the Profile switch will do) and move the app to the background
-adb shell run-as $PKG sh -c 'mkdir -p shared_prefs && cat > shared_prefs/rise_bubble.xml' <<'XML'
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <boolean name="enabled" value="true" />
-    <int name="day" value="76" />
-</map>
-XML
+setprefs ""
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell am start -a android.settings.SETTINGS
 sleep 3
-adb shell am force-stop $PKG   # worst case: the app process is gone, only the alarm wakes it
 
 # 3. the alarm path: broadcast exactly what AlarmManager sends
 adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
@@ -68,7 +70,7 @@ else bad "DONE button not found"; fi
 sleep 3
 shot 3_after_done
 if adb shell dumpsys activity services $PKG | grep -q BubbleService; then bad "service still running after DONE"; else ok "service stopped after DONE"; fi
-if adb shell run-as $PKG cat shared_prefs/rise_bubble.xml | grep -q done_date; then ok "answer saved for today"; else bad "answer not saved"; fi
+if adb shell "run-as $PKG cat shared_prefs/rise_bubble.xml" | grep -q done_date; then ok "answer saved for today"; else bad "answer not saved"; fi
 
 # 6. DONE today means the alarm must not show it again today
 adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
@@ -76,13 +78,7 @@ sleep 3
 if adb shell dumpsys activity services $PKG | grep -q BubbleService; then bad "bubble came back after DONE"; else ok "no repeat after DONE"; fi
 
 # 7. overlay permission off: nothing is drawn
-adb shell run-as $PKG sh -c 'cat > shared_prefs/rise_bubble.xml' <<'XML'
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <boolean name="enabled" value="true" />
-    <int name="day" value="76" />
-</map>
-XML
+setprefs ""
 adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
 adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
 sleep 3
