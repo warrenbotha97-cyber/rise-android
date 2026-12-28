@@ -8,7 +8,10 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import java.io.File;
 import android.graphics.Outline;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
@@ -110,8 +113,17 @@ public class BubbleService extends Service {
 
     private View avatar(int sizeDp, boolean ring) {
         ImageView iv = new ImageView(this);
-        int id = getResources().getIdentifier("rise_avatar", "drawable", getPackageName());
-        if (id != 0) iv.setImageResource(id);
+        Bitmap own = null;
+        try {
+            File f = new File(getFilesDir(), "bubble_avatar.png");
+            if (f.isFile()) own = BitmapFactory.decodeFile(f.getAbsolutePath());
+        } catch (Throwable ignored) {}
+        if (own != null) {
+            iv.setImageBitmap(own);
+        } else {
+            int id = getResources().getIdentifier("rise_avatar", "drawable", getPackageName());
+            if (id != 0) iv.setImageResource(id);
+        }
         iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
         final int size = dp(sizeDp);
         iv.setOutlineProvider(new ViewOutlineProvider() {

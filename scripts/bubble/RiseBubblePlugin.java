@@ -1,6 +1,10 @@
 package com.rise.dailypeak;
 
 import android.content.Intent;
+import android.graphics.BitmapFactory;
+import android.util.Base64;
+import java.io.File;
+import java.io.FileOutputStream;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -55,6 +59,31 @@ public class RiseBubblePlugin extends Plugin {
         BubblePrefs.p(getContext()).edit().putBoolean("enabled", false).apply();
         BubbleScheduler.cancel(getContext());
         call.resolve(state());
+    }
+
+
+    /** Receives the person's own avatar as a PNG (base64) so the bubble can show it. */
+    @PluginMethod
+    public void setAvatar(PluginCall call) {
+        String b64 = call.getString("png");
+        if (b64 == null || b64.length() < 64 || b64.length() > 1_500_000) { call.reject("bad image"); return; }
+        try {
+            int comma = b64.indexOf(',');
+            if (b64.startsWith("data:") && comma > 0) b64 = b64.substring(comma + 1);
+            byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.length, o);
+            if (o.outWidth < 16 || o.outHeight < 16) { call.reject("not an image"); return; }
+            File dir = getContext().getFilesDir();
+            File tmp = new File(dir, "bubble_avatar.tmp");
+            try (FileOutputStream f = new FileOutputStream(tmp)) { f.write(bytes); }
+            File dest = new File(dir, "bubble_avatar.png");
+            if (!tmp.renameTo(dest)) { call.reject("could not save"); return; }
+            call.resolve(state());
+        } catch (Throwable t) {
+            call.reject("could not save the avatar");
+        }
     }
 
     /** Keeps the "Day N" on the card current. */

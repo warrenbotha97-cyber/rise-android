@@ -42,6 +42,21 @@ sleep 2
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 
+# 2b. a person's own avatar: a solid blue square stands in for it; the bubble must show blue, not the default picture
+python3 - <<'PY'
+import struct, zlib
+def png(w,h,rgb):
+    raw=b''.join(b'\x00'+bytes(rgb)*w for _ in range(h))
+    def ch(t,d): 
+        c=struct.pack('>I',len(d))+t+d
+        return c+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+    return b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b'')
+open('/tmp/own_avatar.png','wb').write(png(128,128,(0,0,255)))
+PY
+adb push /tmp/own_avatar.png /data/local/tmp/own_avatar.png >/dev/null
+adb shell chmod 644 /data/local/tmp/own_avatar.png
+adb shell "run-as $PKG sh -c 'mkdir -p files && cp /data/local/tmp/own_avatar.png files/bubble_avatar.png'"
+
 # 3. the alarm path: broadcast exactly what AlarmManager sends
 adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
 sleep 4
@@ -52,6 +67,22 @@ if adb shell dumpsys window windows | grep -q "$PKG"; then ok "bubble window exi
 echo "--- window frames"; adb shell dumpsys window windows | grep -A40 "Window #.*Window{.*$PKG" | head -60
 if adb shell "run-as $PKG cat shared_prefs/rise_bubble.xml" | grep -q 'name="f0" value="true"'; then ok "morning slot marked as used"; else bad "slot not marked used"; fi
 if adb shell "run-as $PKG cat shared_prefs/rise_bubble.xml" | grep -q 'name="f1" value="false"'; then ok "afternoon slot still waiting"; else bad "afternoon slot was used too"; fi
+python3 - <<'PY' && ok "bubble shows the person's own avatar" || bad "bubble did not show the own avatar"
+import sys
+from PIL import Image
+im=Image.open('bubble-shots/1_bubble_over_settings.png').convert('RGB')
+W,H=im.size
+# bubble centre: right edge, a third of the way down (see the tap maths below)
+import subprocess
+x=int(W-0.5*64*W/411-8*W/411*1.0-0)  # approximate; scan a small box for blue
+found=0
+for yy in range(int(H/3), int(H/3)+int(64*W/411)):
+    for xx in range(W-int(80*W/411), W-int(10*W/411)):
+        r,g,b=im.getpixel((xx,yy))
+        if b>200 and r<60 and g<60: found+=1
+print('blue pixels',found)
+sys.exit(0 if found>800 else 1)
+PY
 # 4. tap the bubble: it sits at the right edge, a third of the way down
 SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
 W=${SIZE%x*}; H=${SIZE#*x}
