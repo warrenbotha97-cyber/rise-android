@@ -84,6 +84,12 @@ jobs:
       - name: Add the opt-in floating check-in bubble (native overlay + plugin)
         run: python3 scripts/patch_bubble.py
 
+      - name: Stamp the build number into the app (so it can tell when a newer build exists)
+        run: |
+          sed -i "s#RISEBuild/[0-9]*#RISEBuild/${{ github.run_number }}#" capacitor.config.json
+          grep -n "RISEBuild" capacitor.config.json
+          grep -q "RISEBuild/${{ github.run_number }}\"" capacitor.config.json
+
       - name: Sync Capacitor config and plugins
         run: npx cap sync android
 
@@ -93,6 +99,11 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+
+      - name: Check the built APK carries its own build number (blocks publishing if not)
+        run: |
+          unzip -p android/app/build/outputs/apk/debug/app-debug.apk assets/capacitor.config.json | tee cfg.txt
+          grep -q "RISEBuild/${{ github.run_number }}\"" cfg.txt
 
       - name: Check the built APK has no USE_EXACT_ALARM (blocks publishing if it does)
         run: |
