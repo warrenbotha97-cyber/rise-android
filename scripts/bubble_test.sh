@@ -13,7 +13,9 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 
 
 setprefs() {  # $1 = extra xml lines; writes the setting the Profile switch would write
-  printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <boolean name=\"enabled\" value=\"true\" />\n    <int name=\"day\" value=\"76\" />\n%s</map>\n" "$1" > /tmp/rise_prefs.xml
+  NOWMS=$(adb shell date +%s%3N | tr -d '\r'); DAY=$(adb shell date +%F | tr -d '\r')
+  PLAN="    <string name=\"plan_date\">$DAY</string>\n    <long name=\"t0\" value=\"$((NOWMS+${T0OFF:--60000}))\" />\n    <long name=\"t1\" value=\"$((NOWMS+7200000))\" />\n    <boolean name=\"f0\" value=\"false\" />\n    <boolean name=\"f1\" value=\"false\" />\n"
+  printf "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n    <boolean name=\"enabled\" value=\"true\" />\n    <int name=\"day\" value=\"76\" />\n%b%b</map>\n" "$PLAN" "$1" > /tmp/rise_prefs.xml
   adb push /tmp/rise_prefs.xml /data/local/tmp/rise_prefs.xml >/dev/null
   adb shell chmod 644 /data/local/tmp/rise_prefs.xml
   adb shell am force-stop $PKG
@@ -48,6 +50,8 @@ if adb shell dumpsys activity services $PKG | grep -q BubbleService; then ok "bu
 if adb shell dumpsys window windows | grep -q "$PKG"; then ok "bubble window exists"; else bad "no bubble window"; fi
 
 echo "--- window frames"; adb shell dumpsys window windows | grep -A40 "Window #.*Window{.*$PKG" | head -60
+if adb shell "run-as $PKG cat shared_prefs/rise_bubble.xml" | grep -q 'name="f0" value="true"'; then ok "morning slot marked as used"; else bad "slot not marked used"; fi
+if adb shell "run-as $PKG cat shared_prefs/rise_bubble.xml" | grep -q 'name="f1" value="false"'; then ok "afternoon slot still waiting"; else bad "afternoon slot was used too"; fi
 # 4. tap the bubble: it sits at the right edge, a third of the way down
 SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
 W=${SIZE%x*}; H=${SIZE#*x}
@@ -85,6 +89,18 @@ adb shell appops set $PKG SYSTEM_ALERT_WINDOW deny
 adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
 sleep 3
 if adb shell dumpsys activity services $PKG | grep -q BubbleService; then bad "bubble shown without permission"; else ok "nothing drawn without the permission"; fi
+
+# 8. nothing due (first slot is an hour away, second later): the alarm must not show anything
+adb shell appops set $PKG SYSTEM_ALERT_WINDOW allow
+T0OFF=3600000 setprefs ""
+adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW -n $PKG/.BubbleReceiver
+sleep 3
+if adb shell dumpsys activity services $PKG | grep -q BubbleService; then bad "bubble shown when nothing was due"; else ok "nothing shown when no slot is due"; fi
+
+# 9. "not yet" comes back as a snoozed alarm: it must show even though no slot is due
+adb shell run-as $PKG am broadcast --user 0 -a com.rise.dailypeak.BUBBLE_SHOW --ez snoozed true -n $PKG/.BubbleReceiver
+sleep 4
+if adb shell dumpsys activity services $PKG | grep -q BubbleService; then ok "snoozed bubble comes back"; else bad "snoozed bubble did not show"; fi
 
 adb logcat -d > $OUT/logcat.txt
 if grep -q "FATAL EXCEPTION" $OUT/logcat.txt; then bad "fatal exception during test"; grep -A15 "FATAL EXCEPTION" $OUT/logcat.txt | head -40; fi

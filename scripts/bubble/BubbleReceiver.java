@@ -20,9 +20,11 @@ public class BubbleReceiver extends BroadcastReceiver {
         }
         if (!BubbleScheduler.ACTION_SHOW.equals(a)) return;
         if (!BubblePrefs.enabled(c)) return;
+        boolean snoozed = intent.getBooleanExtra("snoozed", false);
         if (BubblePrefs.answeredToday(c)) { BubbleScheduler.scheduleNext(c); return; }
+        boolean due = snoozed || BubbleScheduler.takeDueSlot(c) >= 0;
         boolean canDraw = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(c);
-        if (canDraw) {
+        if (due && canDraw) {
             try {
                 Intent s = new Intent(c, BubbleService.class);
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s); else c.startService(s);
@@ -30,7 +32,6 @@ public class BubbleReceiver extends BroadcastReceiver {
                 Log.w(TAG, "could not start bubble service", t);
             }
         }
-        BubblePrefs.p(c).edit().putString("shown_date", BubblePrefs.today()).apply();
         BubbleScheduler.scheduleNext(c);
     }
 }
