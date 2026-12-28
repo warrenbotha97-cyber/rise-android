@@ -76,7 +76,7 @@ W,H=im.size
 import subprocess
 x=int(W-0.5*64*W/411-8*W/411*1.0-0)  # approximate; scan a small box for blue
 found=0
-for yy in range(int(H/3), int(H/3)+int(64*W/411)):
+for yy in range(int(H/3), int(H/3)+int(140*W/411)):
     for xx in range(W-int(80*W/411), W-int(10*W/411)):
         r,g,b=im.getpixel((xx,yy))
         if b>200 and r<60 and g<60: found+=1
